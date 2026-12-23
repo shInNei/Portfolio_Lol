@@ -10,8 +10,7 @@ const CHAPTERS = [
   { id: 'aram-god', vi: 'Chiến Thần ARAM', en: 'ARAM God' },
   { id: 'squad', vi: 'Đồng Đội', en: 'The Squad' },
   { id: 'esports', vi: 'LoL Esports', en: 'LoL Esports' },
-  { id: 'final-game', vi: 'Trận Cuối', en: 'Final Game' },
-  { id: 'receipt', vi: 'Hóa Đơn', en: 'Receipt' },
+  { id: 'receipt', vi: 'Lời Kết', en: 'Farewell' },
 ];
 
 export default function ChapterNav() {

@@ -1,17 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   BookOpen,
   CalendarDays,
-  Check,
   Clock,
   Crown,
-  Edit3,
   Film,
   Footprints,
   Languages,
   Mountain,
-  X,
 } from 'lucide-react';
 import AnimatedCounter from './AnimatedCounter';
 import ChapterBackdrop from './ChapterBackdrop';
@@ -20,43 +17,14 @@ import { TIER_STYLES, formatNumber, getRankEmblemUrl } from '../utils/formatters
 import { personalNotes } from '../data/personal-notes';
 import { useLanguage } from '../i18n/LanguageContext';
 
-const TIERS = ['IRON', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'EMERALD', 'DIAMOND', 'MASTER', 'GRANDMASTER', 'CHALLENGER'];
-const DIVISIONS = ['IV', 'III', 'II', 'I', ''];
-
 export default function CareerNumbersChapter({ data }) {
   const { lang } = useLanguage();
   const { profile, mastery, careerMeta, iconicSkins } = data;
   const years = careerMeta.retireYear - careerMeta.startYear;
   const bgSkin = iconicSkins?.Jayce || iconicSkins?.Aatrox;
   const tp = personalNotes.timePlayed;
-
-  const [peakRank, setPeakRank] = useState(() => {
-    try {
-      const saved = localStorage.getItem('lol-wrapped-peak-rank-v2');
-      return saved ? JSON.parse(saved) : personalNotes.peakRank;
-    } catch {
-      return personalNotes.peakRank;
-    }
-  });
-  const [editingPeak, setEditingPeak] = useState(false);
-  const [draftPeak, setDraftPeak] = useState(peakRank);
-
-  const savePeak = () => {
-    const cleaned = {
-      ...draftPeak,
-      rank: ['MASTER', 'GRANDMASTER', 'CHALLENGER'].includes(draftPeak.tier) ? '' : draftPeak.rank || 'I',
-    };
-    setPeakRank(cleaned);
-    try {
-      localStorage.setItem('lol-wrapped-peak-rank-v2', JSON.stringify(cleaned));
-    } catch {
-      // ignore
-    }
-    setEditingPeak(false);
-  };
-
-  const displayTier = editingPeak ? draftPeak.tier : peakRank.tier;
-  const peakStyle = TIER_STYLES[displayTier] || TIER_STYLES.MASTER;
+  const peakRank = personalNotes.peakRank;
+  const peakStyle = TIER_STYLES[peakRank.tier] || TIER_STYLES.MASTER;
 
   const bigStats = [
     {
@@ -128,7 +96,7 @@ export default function CareerNumbersChapter({ data }) {
       />
 
       <div className="relative z-10 max-w-5xl mx-auto w-full">
-        {/* Chapter Header — clean & tight without redundant subtitle */}
+        {/* Chapter Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -212,122 +180,41 @@ export default function CareerNumbersChapter({ data }) {
           transition={{ duration: 0.7 }}
           className={`relative rounded-2xl bg-gradient-to-br ${peakStyle.glow} via-rift-950/85 to-rift-950/90 border ${peakStyle.border} p-6 sm:p-8 backdrop-blur-md overflow-hidden`}
         >
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-              {/* Official Riot Rank Emblem PNG */}
-              <div className="relative shrink-0">
-                <div className="absolute inset-0 rounded-full bg-purple-400/20 blur-2xl scale-90" />
-                <img
-                  src={getRankEmblemUrl(displayTier)}
-                  alt={displayTier}
-                  className="relative w-28 h-28 sm:w-32 sm:h-32 object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.75)]"
-                />
-              </div>
-
-              <div>
-                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.22em] text-hextech-gold mb-2">
-                  <Mountain className="w-4 h-4" />
-                  <span>{lang === 'vi' ? 'MỨC RANK CAO NHẤT TỪNG ĐẠT (ALL-TIME PEAK)' : 'ALL-TIME PEAK RANK'}</span>
-                </div>
-
-                {!editingPeak ? (
-                  <>
-                    <div className="flex flex-wrap items-baseline justify-center sm:justify-start gap-3">
-                      <span className={`font-display text-4xl sm:text-5xl font-black tracking-wide ${peakStyle.text}`}>
-                        {peakRank.tier} {peakRank.rank}
-                      </span>
-                      {peakRank.lp !== '' && peakRank.lp != null && (
-                        <span className="font-mono text-lg text-hextech-bright/90">{peakRank.lp} LP</span>
-                      )}
-                    </div>
-                    <div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs font-mono text-slate-200">
-                      <span className="px-3 py-1 rounded-full bg-rift-950/80 border border-white/15">
-                        {peakRank.queue}
-                      </span>
-                      {peakRank.season && (
-                        <span className="px-3 py-1 rounded-full bg-rift-950/80 border border-hextech-gold/35 text-hextech-gold">
-                          {peakRank.season}
-                        </span>
-                      )}
-                    </div>
-                  </>
-                ) : (
-                  <div className="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2.5 max-w-xl">
-                    <select
-                      value={draftPeak.tier}
-                      onChange={(e) => setDraftPeak({ ...draftPeak, tier: e.target.value })}
-                      className="rounded-lg bg-rift-950 border border-hextech-gold/40 px-2.5 py-2 text-xs font-mono text-hextech-bright"
-                    >
-                      {TIERS.map((t) => (
-                        <option key={t} value={t}>{t}</option>
-                      ))}
-                    </select>
-                    <select
-                      value={draftPeak.rank}
-                      disabled={['MASTER', 'GRANDMASTER', 'CHALLENGER'].includes(draftPeak.tier)}
-                      onChange={(e) => setDraftPeak({ ...draftPeak, rank: e.target.value })}
-                      className="rounded-lg bg-rift-950 border border-hextech-gold/40 px-2.5 py-2 text-xs font-mono text-hextech-bright disabled:opacity-40"
-                    >
-                      {DIVISIONS.map((d) => (
-                        <option key={d || 'none'} value={d}>{d || '—'}</option>
-                      ))}
-                    </select>
-                    <input
-                      type="number"
-                      value={draftPeak.lp}
-                      onChange={(e) => setDraftPeak({ ...draftPeak, lp: e.target.value })}
-                      placeholder="LP"
-                      className="rounded-lg bg-rift-950 border border-hextech-gold/40 px-2.5 py-2 text-xs font-mono text-hextech-bright"
-                    />
-                    <input
-                      type="text"
-                      value={draftPeak.season}
-                      onChange={(e) => setDraftPeak({ ...draftPeak, season: e.target.value })}
-                      placeholder="Season"
-                      className="rounded-lg bg-rift-950 border border-hextech-gold/40 px-2.5 py-2 text-xs font-mono text-hextech-bright"
-                    />
-                    <select
-                      value={draftPeak.queue}
-                      onChange={(e) => setDraftPeak({ ...draftPeak, queue: e.target.value })}
-                      className="rounded-lg bg-rift-950 border border-hextech-gold/40 px-2.5 py-2 text-xs font-mono text-hextech-bright"
-                    >
-                      <option value="Ranked Flex">Ranked Flex</option>
-                      <option value="Ranked Solo/Duo">Ranked Solo/Duo</option>
-                    </select>
-                  </div>
-                )}
-              </div>
+          <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+            <div className="relative shrink-0">
+              <div className="absolute inset-0 rounded-full bg-purple-400/20 blur-2xl scale-90" />
+              <img
+                src={getRankEmblemUrl(peakRank.tier)}
+                alt={peakRank.tier}
+                className="relative w-28 h-28 sm:w-32 sm:h-32 object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.75)]"
+              />
             </div>
 
-            <div className="flex items-center gap-2 shrink-0 print:hidden">
-              {!editingPeak ? (
-                <button
-                  onClick={() => {
-                    setDraftPeak(peakRank);
-                    setEditingPeak(true);
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rift-950/80 border border-hextech-gold/40 text-xs font-mono text-hextech-gold hover:bg-hextech-gold/15 transition-colors"
-                >
-                  <Edit3 className="w-3.5 h-3.5" />
-                  <span>{lang === 'vi' ? 'Chỉnh Peak Rank' : 'Edit Peak Rank'}</span>
-                </button>
-              ) : (
-                <>
-                  <button
-                    onClick={savePeak}
-                    className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-emerald-500 text-rift-950 text-xs font-mono font-bold hover:brightness-110"
-                  >
-                    <Check className="w-3.5 h-3.5" />
-                    <span>{lang === 'vi' ? 'Lưu' : 'Save'}</span>
-                  </button>
-                  <button
-                    onClick={() => setEditingPeak(false)}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-rift-950 border border-white/15 text-xs font-mono text-slate-300"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </>
-              )}
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.22em] text-hextech-gold mb-2">
+                <Mountain className="w-4 h-4" />
+                <span>{lang === 'vi' ? 'MỨC RANK CAO NHẤT TỪNG ĐẠT (ALL-TIME PEAK)' : 'ALL-TIME PEAK RANK'}</span>
+              </div>
+
+              <div className="flex flex-wrap items-baseline justify-center sm:justify-start gap-3">
+                <span className={`font-display text-4xl sm:text-5xl font-black tracking-wide ${peakStyle.text}`}>
+                  {peakRank.tier} {peakRank.rank}
+                </span>
+                {peakRank.lp !== '' && peakRank.lp != null && (
+                  <span className="font-mono text-lg text-hextech-bright/90">{peakRank.lp} LP</span>
+                )}
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs font-mono text-slate-200">
+                <span className="px-3 py-1 rounded-full bg-rift-950/80 border border-white/15">
+                  {peakRank.queue}
+                </span>
+                {peakRank.season && (
+                  <span className="px-3 py-1 rounded-full bg-rift-950/80 border border-hextech-gold/35 text-hextech-gold">
+                    {peakRank.season}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
         </motion.div>
