@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, ChevronUp, Snowflake } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import AnimatedCounter from './AnimatedCounter';
 import ChapterBackdrop from './ChapterBackdrop';
 import NextChapterButton from './NextChapterButton';
-import { TIER_STYLES, formatNumber } from '../utils/formatters';
+import { TIER_STYLES, formatNumber, getRankMiniCrestUrl } from '../utils/formatters';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function AramGodChapter({ data }) {
@@ -60,7 +60,11 @@ export default function AramGodChapter({ data }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-400/15 border border-sky-300/40 text-sky-200 text-xs font-mono font-bold tracking-wider uppercase mb-3">
-                <Snowflake className="w-3.5 h-3.5" />
+                <img
+                  src={getRankMiniCrestUrl('CHALLENGER')}
+                  alt="Challenger"
+                  className="w-4 h-4 object-contain drop-shadow-[0_0_6px_rgba(251,191,36,0.6)]"
+                />
                 <span>{lang === 'vi' ? 'CHIẾN THẦN ARAM' : 'ARAM GOD'}</span>
               </div>
 
@@ -70,7 +74,8 @@ export default function AramGodChapter({ data }) {
 
               {authority && (
                 <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                  <span className="px-3 py-1 rounded-xl bg-purple-500/20 border border-purple-400/45 text-purple-200 font-mono text-xs font-bold">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-purple-500/20 border border-purple-400/45 text-purple-200 font-mono text-xs font-bold">
+                    <img src={getRankMiniCrestUrl(authority.level)} alt={authority.level} className="w-3.5 h-3.5" />
                     {authority.level}
                   </span>
                   <span className="px-3 py-1 rounded-xl bg-rift-950/75 border border-sky-400/30 text-sky-300 font-mono text-xs font-bold">
@@ -84,7 +89,8 @@ export default function AramGodChapter({ data }) {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="rounded-2xl bg-rift-950/80 border border-amber-300/35 p-4 text-center">
+              <div className="rounded-2xl bg-rift-950/80 border border-amber-300/35 p-4 text-center flex flex-col items-center">
+                <img src={getRankMiniCrestUrl('CHALLENGER')} alt="Challenger" className="w-5 h-5 mb-1.5" />
                 <div className="font-display text-3xl font-black text-amber-300">
                   <AnimatedCounter value={aramGod.challengerCount} />
                 </div>
@@ -92,7 +98,8 @@ export default function AramGodChapter({ data }) {
                   Challenger
                 </div>
               </div>
-              <div className="rounded-2xl bg-rift-950/80 border border-rose-400/35 p-4 text-center">
+              <div className="rounded-2xl bg-rift-950/80 border border-rose-400/35 p-4 text-center flex flex-col items-center">
+                <img src={getRankMiniCrestUrl('GRANDMASTER')} alt="Grandmaster" className="w-5 h-5 mb-1.5" />
                 <div className="font-display text-3xl font-black text-rose-400">
                   <AnimatedCounter value={aramGod.grandmasterCount} />
                 </div>
@@ -100,7 +107,8 @@ export default function AramGodChapter({ data }) {
                   Grandmaster
                 </div>
               </div>
-              <div className="rounded-2xl bg-rift-950/80 border border-purple-400/35 p-4 text-center">
+              <div className="rounded-2xl bg-rift-950/80 border border-purple-400/35 p-4 text-center flex flex-col items-center">
+                <img src={getRankMiniCrestUrl('MASTER')} alt="Master" className="w-5 h-5 mb-1.5" />
                 <div className="font-display text-3xl font-black text-purple-400">
                   <AnimatedCounter value={aramGod.masterCount} />
                 </div>
@@ -108,7 +116,8 @@ export default function AramGodChapter({ data }) {
                   Master
                 </div>
               </div>
-              <div className="rounded-2xl bg-rift-950/80 border border-sky-400/35 p-4 text-center">
+              <div className="rounded-2xl bg-rift-950/80 border border-sky-400/35 p-4 text-center flex flex-col items-center justify-center">
+                <img src={getRankMiniCrestUrl(totalPts?.level || 'DIAMOND')} alt="Total" className="w-5 h-5 mb-1.5" />
                 <div className="font-display text-3xl font-black text-sky-300">
                   <AnimatedCounter value={totalPts?.current || 0} />
                 </div>
@@ -134,7 +143,8 @@ export default function AramGodChapter({ data }) {
                 className="rounded-2xl bg-rift-950/75 border border-white/10 hover:border-sky-400/40 p-5 backdrop-blur-md transition-colors flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border ${style.badge}`}>
+                  <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border ${style.badge}`}>
+                    <img src={getRankMiniCrestUrl(ch.level)} alt={ch.level} className="w-3 h-3" />
                     {ch.level}
                   </span>
                   {ch.percentile != null && (

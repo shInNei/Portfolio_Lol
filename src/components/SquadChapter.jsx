@@ -1,15 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Users } from 'lucide-react';
+import { ChevronDown, ChevronUp, Flame } from 'lucide-react';
+import { personalNotes } from '../data/personal-notes';
+import { formatNumber } from '../utils/formatters';
 import { useLanguage } from '../i18n/LanguageContext';
 import ChapterBackdrop from './ChapterBackdrop';
 import NextChapterButton from './NextChapterButton';
 
 export default function SquadChapter({ data }) {
   const { lang } = useLanguage();
-  const { recentStats, iconicSkins } = data;
-  const duos = recentStats.topDuos || [];
-  const bgSkin = iconicSkins?.Thresh || iconicSkins?.Ahri;
+  const [showAll, setShowAll] = useState(false);
+
+  const duos = personalNotes.squadAllTime || [];
+  const visibleDuos = showAll ? duos : duos.slice(0, 6);
+  const bgSkin = data.iconicSkins?.Thresh || data.iconicSkins?.Ahri;
 
   return (
     <section
@@ -38,66 +42,69 @@ export default function SquadChapter({ data }) {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {duos.map((mate, idx) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
+          {visibleDuos.map((mate, idx) => {
             const isCore = idx < 3;
             return (
               <motion.div
-                key={mate.riotId}
+                key={`${mate.gameName}#${mate.tagLine}`}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.06 }}
-                className={`relative rounded-2xl p-5 overflow-hidden backdrop-blur-md transition-all duration-300 ${
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: (idx % 6) * 0.05 }}
+                className={`relative rounded-2xl p-5 overflow-hidden backdrop-blur-md transition-all duration-300 flex flex-col justify-between ${
                   isCore
                     ? 'bg-gradient-to-br from-rift-800/80 via-rift-950/85 to-rift-950/90 hex-border hover:border-hextech-gold/60'
                     : 'bg-rift-950/75 border border-white/10 hover:border-white/25'
                 }`}
               >
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-3 min-w-0">
-                    {mate.favoriteChampionIcon ? (
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className="flex items-center gap-3 min-w-0">
                       <img
-                        src={mate.favoriteChampionIcon}
-                        alt={mate.favoriteChampion}
-                        className="w-11 h-11 rounded-xl object-cover border border-hextech-gold/40 shrink-0"
+                        src={mate.championIcon}
+                        alt={mate.gameName}
+                        className="w-11 h-11 rounded-xl object-cover border border-hextech-gold/40 shrink-0 bg-rift-900"
                       />
-                    ) : (
-                      <div className="w-11 h-11 rounded-xl bg-rift-800 flex items-center justify-center shrink-0">
-                        <Users className="w-5 h-5 text-hextech-gold" />
+                      <div className="min-w-0">
+                        <h3 className="text-base font-bold text-hextech-bright truncate">
+                          {mate.gameName}
+                          <span className="text-slate-500 font-normal text-xs">#{mate.tagLine}</span>
+                        </h3>
+                        {mate.pentasStolen > 0 && (
+                          <div className="inline-flex items-center gap-1 mt-0.5 px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/35 text-[10px] font-mono text-rose-300">
+                            <Flame className="w-3 h-3 shrink-0" />
+                            <span>
+                              {lang === 'vi'
+                                ? `Cướp ${mate.pentasStolen} Penta`
+                                : `Stole ${mate.pentasStolen} Penta${mate.pentasStolen > 1 ? 's' : ''}`}
+                            </span>
+                          </div>
+                        )}
                       </div>
-                    )}
-                    <div className="min-w-0">
-                      <h3 className="text-base font-bold text-hextech-bright truncate">
-                        {mate.gameName}
-                        <span className="text-slate-500 font-normal text-xs">#{mate.tagLine}</span>
-                      </h3>
-                      {mate.favoriteChampion && (
-                        <div className="text-[11px] font-mono text-hextech-gold/80">
-                          {mate.favoriteChampion}
-                        </div>
-                      )}
                     </div>
+
+                    <span className="px-2.5 py-0.5 rounded-full bg-rift-950/80 border border-hextech-gold/30 text-xs font-mono font-bold text-hextech-gold shrink-0">
+                      #{idx + 1}
+                    </span>
                   </div>
 
-                  <span className="px-2.5 py-0.5 rounded-full bg-rift-950/80 border border-hextech-gold/30 text-xs font-mono font-bold text-hextech-gold shrink-0">
-                    #{idx + 1}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 mb-3">
-                  <div className="rounded-xl bg-rift-900/75 p-3 border border-white/5">
-                    <div className="text-[10px] font-mono uppercase text-slate-400">
-                      {lang === 'vi' ? 'Trận chung' : 'Games'}
+                  <div className="grid grid-cols-2 gap-3 mb-3">
+                    <div className="rounded-xl bg-rift-900/75 p-3 border border-white/5">
+                      <div className="text-[10px] font-mono uppercase text-slate-400">
+                        {lang === 'vi' ? 'Số trận' : 'Games'}
+                      </div>
+                      <div className="text-2xl font-display font-extrabold text-hextech-bright mt-0.5">
+                        {formatNumber(mate.games, lang)}
+                      </div>
                     </div>
-                    <div className="text-2xl font-display font-extrabold text-hextech-bright mt-0.5">
-                      {mate.games}
-                    </div>
-                  </div>
-                  <div className="rounded-xl bg-rift-900/75 p-3 border border-white/5">
-                    <div className="text-[10px] font-mono uppercase text-slate-400">Winrate</div>
-                    <div className="text-2xl font-display font-extrabold text-emerald-400 mt-0.5">
-                      {mate.winRate}%
+                    <div className="rounded-xl bg-rift-900/75 p-3 border border-white/5">
+                      <div className="text-[10px] font-mono uppercase text-slate-400">
+                        {lang === 'vi' ? 'Tỉ lệ thắng' : 'Winrate'}
+                      </div>
+                      <div className="text-2xl font-display font-extrabold text-emerald-400 mt-0.5">
+                        {mate.winRate}%
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -115,6 +122,31 @@ export default function SquadChapter({ data }) {
             );
           })}
         </div>
+
+        {duos.length > 6 && (
+          <div className="text-center">
+            <button
+              onClick={() => setShowAll((v) => !v)}
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-rift-950/80 border border-hextech-gold/35 text-xs font-mono text-hextech-gold hover:bg-hextech-gold/10 transition-colors"
+            >
+              {showAll ? (
+                <>
+                  <ChevronUp className="w-4 h-4" />
+                  <span>{lang === 'vi' ? 'Thu gọn' : 'Show less'}</span>
+                </>
+              ) : (
+                <>
+                  <ChevronDown className="w-4 h-4" />
+                  <span>
+                    {lang === 'vi'
+                      ? `Xem đủ ${duos.length} đồng đội`
+                      : `View all ${duos.length} teammates`}
+                  </span>
+                </>
+              )}
+            </button>
+          </div>
+        )}
 
         <NextChapterButton targetId="esports" labelVi="LoL Esports" labelEn="LoL Esports" />
       </div>

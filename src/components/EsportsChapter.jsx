@@ -8,28 +8,17 @@ import NextChapterButton from './NextChapterButton';
 
 export default function EsportsChapter() {
   const { lang } = useLanguage();
-  const { favoriteTeam, favoritePlayers } = personalNotes.esports;
+  const { favoriteTeam, favoritePlayer } = personalNotes.esports;
 
-  // Default to TheShy (iG) highlight & iG Fiora backdrop
-  const [bgSource, setBgSource] = useState({ type: 'player', id: favoritePlayers[0].id });
-  const [activePlayerId, setActivePlayerId] = useState(favoritePlayers[0].id);
-  const [autoPlay, setAutoPlay] = useState(false);
-
-  const activePlayer =
-    favoritePlayers.find((p) => p.id === activePlayerId) || favoritePlayers[0];
+  // Default to iG Worlds 2018 Trophy Lift photo! Clicking TheShy switches to iG Fiora, clicking iG switches back to Trophy Lift!
+  const [bgMode, setBgMode] = useState('team');
 
   const backdropUrl =
-    bgSource.type === 'team' ? favoriteTeam.bgSplash : activePlayer.bgSplash;
+    bgMode === 'team' ? favoriteTeam.bgSplash : favoritePlayer.bgSplash;
   const backdropLabel =
-    bgSource.type === 'team' ? favoriteTeam.skinLabel : activePlayer.skinLabel;
+    bgMode === 'team' ? favoriteTeam.skinLabel : favoritePlayer.skinLabel;
   const backdropRadial =
-    bgSource.type === 'team' ? favoriteTeam.radial : activePlayer.radial;
-
-  const handleSelectPlayer = (playerId) => {
-    setActivePlayerId(playerId);
-    setBgSource({ type: 'player', id: playerId });
-    setAutoPlay(true);
-  };
+    bgMode === 'team' ? favoriteTeam.radial : favoritePlayer.radial;
 
   return (
     <section
@@ -38,7 +27,7 @@ export default function EsportsChapter() {
     >
       <ChapterBackdrop
         imageUrl={backdropUrl}
-        imageKey={`${bgSource.type}-${bgSource.id}`}
+        imageKey={bgMode}
         skinLabel={backdropLabel}
         radial={backdropRadial}
       />
@@ -56,21 +45,21 @@ export default function EsportsChapter() {
             {lang === 'vi' ? 'CHƯƠNG V • LOL ESPORTS' : 'CHAPTER V • LOL ESPORTS'}
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-bold text-hextech-bright">
-            {lang === 'vi' ? 'Đội Tuyển & Tuyển Thủ Yêu Thích' : 'Favorite Team & Pro Players'}
+            {lang === 'vi' ? 'Đội Tuyển & Tuyển Thủ Yêu Thích' : 'Favorite Team & Pro Player'}
           </h2>
         </motion.div>
 
-        {/* Single Favorite Team Hero Banner: Invictus Gaming (iG) */}
+        {/* Favorite Team Hero Banner: Invictus Gaming (iG Worlds 2018 Trophy Lift backdrop) */}
         <motion.button
           type="button"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          onClick={() => setBgSource({ type: 'team', id: favoriteTeam.id })}
+          onClick={() => setBgMode('team')}
           className={`w-full text-left mb-7 rounded-2xl p-5 sm:p-6 backdrop-blur-md border transition-all duration-300 flex flex-col md:flex-row items-center justify-between gap-5 ${
-            bgSource.type === 'team'
-              ? 'bg-gradient-to-r from-white/15 via-rift-950/85 to-rift-950/90 border-slate-300/60 shadow-[0_0_35px_-10px_rgba(255,255,255,0.25)]'
+            bgMode === 'team'
+              ? 'bg-gradient-to-r from-white/15 via-rift-950/85 to-rift-950/90 border-hextech-gold/55 shadow-[0_0_35px_-10px_rgba(200,170,110,0.3)]'
               : 'bg-rift-950/75 border-white/15 hover:border-white/35'
           }`}
         >
@@ -83,7 +72,7 @@ export default function EsportsChapter() {
               />
             </div>
             <div>
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex flex-wrap items-center gap-2 mb-1">
                 <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-black bg-white/15 text-white border border-white/30">
                   {favoriteTeam.shortName}
                 </span>
@@ -115,7 +104,7 @@ export default function EsportsChapter() {
           </div>
         </motion.button>
 
-        {/* Bottom Split Section: Left = TheShy / Ruler / Chovy | Right = Big Highlight Screen */}
+        {/* Bottom Split Section: Left = TheShy Portrait Card | Right = Big 16:9 Widescreen Highlight Screen */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -123,87 +112,64 @@ export default function EsportsChapter() {
           transition={{ duration: 0.6 }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
         >
-          {/* Left column: 3 Clickable Player Cards */}
-          <div className="lg:col-span-4 flex flex-col gap-3.5 justify-between">
-            {favoritePlayers.map((player) => {
-              const isSelected = activePlayerId === player.id;
-              return (
-                <button
-                  key={player.id}
-                  type="button"
-                  onClick={() => handleSelectPlayer(player.id)}
-                  className={`group flex-1 text-left relative rounded-2xl p-4 backdrop-blur-md border transition-all duration-300 flex items-center gap-3.5 overflow-hidden ${
-                    isSelected
-                      ? `bg-gradient-to-r from-hextech-gold/15 via-rift-950/90 to-rift-950/90 ${player.accentBorder} shadow-[0_0_32px_-10px_rgba(200,170,110,0.4)]`
-                      : 'bg-rift-950/70 border-white/10 hover:border-white/30'
-                  }`}
+          {/* Left column: TheShy Showcase Card */}
+          <button
+            type="button"
+            onClick={() => setBgMode('player')}
+            className={`lg:col-span-4 text-left relative rounded-2xl p-6 backdrop-blur-md border transition-all duration-300 flex flex-col items-center justify-center text-center overflow-hidden ${
+              bgMode === 'player'
+                ? 'bg-gradient-to-b from-white/15 via-rift-950/90 to-rift-950/95 border-slate-200/60 shadow-[0_0_35px_-10px_rgba(255,255,255,0.28)]'
+                : 'bg-rift-950/75 border-white/15 hover:border-white/35'
+            }`}
+          >
+            <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-hextech-gold/50 bg-gradient-to-b from-rift-800 to-rift-950 mb-5 shadow-xl">
+              <img
+                src={favoritePlayer.portrait}
+                alt={favoritePlayer.name}
+                className="w-full h-full object-cover object-top scale-105"
+              />
+            </div>
+
+            <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-400">
+              {favoritePlayer.role} • {favoritePlayer.realName}
+            </div>
+
+            <h3 className="font-display text-4xl font-black text-white mt-1">
+              {favoritePlayer.name}
+            </h3>
+
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              {favoritePlayer.honors.map((h) => (
+                <span
+                  key={h}
+                  className="px-3 py-1 rounded-full text-[11px] font-mono bg-rift-900/90 border border-white/15 text-slate-200"
                 >
-                  <div
-                    className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 border-2 bg-gradient-to-b from-rift-800 to-rift-950 ${
-                      isSelected ? player.accentBorder : 'border-white/15'
-                    }`}
-                  >
-                    <img
-                      src={player.portrait}
-                      alt={player.name}
-                      className="w-full h-full object-cover object-top scale-110 group-hover:scale-115 transition-transform duration-500"
-                    />
-                  </div>
+                  {h}
+                </span>
+              ))}
+            </div>
 
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 truncate">
-                        {player.role} • {player.realName}
-                      </span>
-                    </div>
+            <div className="mt-5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-hextech-gold text-rift-950 text-xs font-mono font-bold">
+              <Play className="w-3 h-3 fill-current" />
+              <span>{favoritePlayer.clipTag}</span>
+            </div>
+          </button>
 
-                    <div className="flex items-center justify-between gap-2 mt-0.5">
-                      <h3 className={`font-display text-2xl font-black ${isSelected ? player.accentText : 'text-hextech-bright'}`}>
-                        {player.name}
-                      </h3>
-                      <span
-                        className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                          isSelected
-                            ? 'bg-hextech-gold text-rift-950'
-                            : 'bg-white/10 text-slate-300 group-hover:bg-white/20'
-                        }`}
-                      >
-                        <Play className="w-2.5 h-2.5 fill-current" />
-                        <span>{player.clipTag}</span>
-                      </span>
-                    </div>
-
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {player.honors.map((h) => (
-                        <span
-                          key={h}
-                          className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-rift-900/90 border border-white/10 text-slate-300"
-                        >
-                          {h}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right column: Big Live Highlight Screen */}
+          {/* Right column: Big 16:9 Widescreen Highlight Player */}
           <div className="lg:col-span-8 rounded-2xl overflow-hidden bg-rift-950/90 border border-hextech-gold/35 backdrop-blur-md flex flex-col shadow-2xl">
             <div className="px-5 py-3 flex items-center justify-between gap-4 border-b border-white/10 bg-rift-900/70">
               <div className="flex items-center gap-3 min-w-0">
                 <img
-                  src={activePlayer.portrait}
-                  alt={activePlayer.name}
+                  src={favoritePlayer.portrait}
+                  alt={favoritePlayer.name}
                   className="w-8 h-8 rounded-full object-cover object-top border border-hextech-gold/50 bg-rift-800 shrink-0"
                 />
                 <div className="text-sm font-bold text-hextech-bright truncate">
-                  {lang === 'vi' ? activePlayer.momentVi : activePlayer.momentEn}
+                  {lang === 'vi' ? favoritePlayer.momentVi : favoritePlayer.momentEn}
                 </div>
               </div>
               <a
-                href={`https://www.youtube.com/watch?v=${activePlayer.videoId}`}
+                href={`https://www.youtube.com/watch?v=${favoritePlayer.videoId}`}
                 target="_blank"
                 rel="noreferrer"
                 className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rift-950/80 border border-white/15 text-[11px] font-mono text-slate-300 hover:text-hextech-gold hover:border-hextech-gold/40 transition-colors"
@@ -215,9 +181,8 @@ export default function EsportsChapter() {
 
             <div className="relative aspect-video w-full bg-black flex-1">
               <iframe
-                key={`${activePlayer.videoId}-${autoPlay}`}
-                src={`https://www.youtube.com/embed/${activePlayer.videoId}?rel=0${autoPlay ? '&autoplay=1' : ''}`}
-                title={activePlayer.name}
+                src={`https://www.youtube.com/embed/${favoritePlayer.videoId}?rel=0`}
+                title={favoritePlayer.name}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className="w-full h-full"

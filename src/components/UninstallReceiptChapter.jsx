@@ -112,7 +112,7 @@ export default function UninstallReceiptChapter({ data }) {
             ) : (
               <>
                 <Stamp className="w-4 h-4" />
-                <span>{lang === 'vi' ? 'Đóng Dấu Giải Nghệ (RETIRED)' : 'Stamp RETIRED'}</span>
+                <span>{lang === 'vi' ? 'Đóng Dấu Giải Nghệ' : 'Stamp Retired'}</span>
               </>
             )}
           </button>
