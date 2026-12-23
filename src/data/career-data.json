@@ -1,0 +1,1663 @@
+{
+  "generatedAt": "2026-12-23T04:43:57.548Z",
+  "ddragonVersion": "16.24.1",
+  "careerMeta": {
+    "startYear": 2016,
+    "retireYear": 2026,
+    "server": "VN2",
+    "region": "SEA",
+    "latestActivityTs": 1797999583000,
+    "oldestMatchDate": 1784295681135,
+    "newestMatchDate": 1797083480522
+  },
+  "profile": {
+    "puuid": "xkeRbg8MOFowSa-BlJCfgdZJQulaY8oE-WGxZ7w-RsIAD9hnfIIgCjyFpN9ju8EhaeVYXiyuG18FYg",
+    "gameName": "nvnhn",
+    "tagLine": "nvnhn",
+    "riotId": "nvnhn#nvnhn",
+    "summonerLevel": 904,
+    "profileIconId": 7241,
+    "profileIconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/profileicon/7241.png"
+  },
+  "iconicSkins": {
+    "Ezreal": {
+      "championId": "Ezreal",
+      "skinNum": 7,
+      "skinName": "Debonair Ezreal",
+      "skinNameVi": "Ezreal Quý Ông",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ezreal_7.jpg"
+    },
+    "Renekton": {
+      "championId": "Renekton",
+      "skinNum": 18,
+      "skinName": "Blackfrost Renekton",
+      "skinNameVi": "Renekton Băng Giá",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Renekton_18.jpg"
+    },
+    "Jayce": {
+      "championId": "Jayce",
+      "skinNum": 5,
+      "skinName": "Battle Academia Jayce",
+      "skinNameVi": "Jayce Học Viện Chiến Binh",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jayce_5.jpg"
+    },
+    "Jax": {
+      "championId": "Jax",
+      "skinNum": 13,
+      "skinName": "God Staff Jax",
+      "skinNameVi": "Jax Thần Trượng",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jax_13.jpg"
+    },
+    "Jhin": {
+      "championId": "Jhin",
+      "skinNum": 3,
+      "skinName": "SKT T1 Jhin",
+      "skinNameVi": "SKT T1 Jhin",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jhin_3.jpg"
+    },
+    "Aatrox": {
+      "championId": "Aatrox",
+      "skinNum": 2,
+      "skinName": "Mecha Aatrox",
+      "skinNameVi": "Aatrox Máy Móc",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_2.jpg"
+    },
+    "Kaisa": {
+      "championId": "Kaisa",
+      "skinNum": 16,
+      "skinName": "iG Kai'Sa",
+      "skinNameVi": "iG Kai'Sa",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_16.jpg"
+    },
+    "LeeSin": {
+      "championId": "LeeSin",
+      "skinNum": 11,
+      "skinName": "God Fist Lee Sin",
+      "skinNameVi": "Lee Sin Tuyệt Vô Thần",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_11.jpg"
+    },
+    "Lucian": {
+      "championId": "Lucian",
+      "skinNum": 6,
+      "skinName": "PROJECT: Lucian",
+      "skinNameVi": "Siêu Phẩm: Lucian",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lucian_6.jpg"
+    },
+    "Thresh": {
+      "championId": "Thresh",
+      "skinNum": 6,
+      "skinName": "High Noon Thresh",
+      "skinNameVi": "Thresh Cao Bồi",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Thresh_6.jpg"
+    },
+    "Yasuo": {
+      "championId": "Yasuo",
+      "skinNum": 9,
+      "skinName": "Nightbringer Yasuo",
+      "skinNameVi": "Yasuo Quỷ Kiếm",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_9.jpg"
+    },
+    "Viktor": {
+      "championId": "Viktor",
+      "skinNum": 5,
+      "skinName": "PsyOps Viktor",
+      "skinNameVi": "Viktor PsyOps",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Viktor_5.jpg"
+    },
+    "Ashe": {
+      "championId": "Ashe",
+      "skinNum": 1,
+      "skinName": "Freljord Ashe",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ashe_1.jpg"
+    },
+    "Lissandra": {
+      "championId": "Lissandra",
+      "skinNum": 4,
+      "skinName": "Coven Lissandra",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lissandra_4.jpg"
+    },
+    "Ahri": {
+      "championId": "Ahri",
+      "skinNum": 14,
+      "skinName": "Star Guardian Ahri",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_14.jpg"
+    }
+  },
+  "ranked": [
+    {
+      "queueType": "Ranked Flex",
+      "rawQueueType": "RANKED_FLEX_SR",
+      "tier": "EMERALD",
+      "rank": "I",
+      "leaguePoints": 75,
+      "wins": 42,
+      "losses": 37,
+      "winRate": 53
+    },
+    {
+      "queueType": "Ranked Solo/Duo",
+      "rawQueueType": "RANKED_SOLO_5x5",
+      "tier": "GOLD",
+      "rank": "I",
+      "leaguePoints": 97,
+      "wins": 4,
+      "losses": 1,
+      "winRate": 80
+    }
+  ],
+  "mastery": {
+    "totalScore": 1183,
+    "totalPoints": 8179132,
+    "totalChampionsPlayed": 175,
+    "level7OrHigherCount": 77,
+    "level10OrHigherCount": 29,
+    "topChampions": [
+      {
+        "championId": 81,
+        "id": "Ezreal",
+        "name": "Ezreal",
+        "title": "the Prodigal Explorer",
+        "tags": [
+          "Marksman",
+          "Mage"
+        ],
+        "level": 25,
+        "points": 243202,
+        "lastPlayTime": 1791465337000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ezreal.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ezreal_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ezreal_7.jpg",
+        "iconicSkinName": "Debonair Ezreal",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Ezreal_0.jpg",
+        "iconicSkinNameVi": "Ezreal Quý Ông"
+      },
+      {
+        "championId": 58,
+        "id": "Renekton",
+        "name": "Renekton",
+        "title": "the Butcher of the Sands",
+        "tags": [
+          "Fighter",
+          "Tank"
+        ],
+        "level": 21,
+        "points": 206215,
+        "lastPlayTime": 1795596626000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Renekton.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Renekton_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Renekton_18.jpg",
+        "iconicSkinName": "Blackfrost Renekton",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Renekton_0.jpg",
+        "iconicSkinNameVi": "Renekton Băng Giá"
+      },
+      {
+        "championId": 126,
+        "id": "Jayce",
+        "name": "Jayce",
+        "title": "the Defender of Tomorrow",
+        "tags": [
+          "Fighter",
+          "Marksman"
+        ],
+        "level": 18,
+        "points": 167575,
+        "lastPlayTime": 1797758317000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jayce.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jayce_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jayce_5.jpg",
+        "iconicSkinName": "Battle Academia Jayce",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Jayce_0.jpg",
+        "iconicSkinNameVi": "Jayce Học Viện Chiến Binh"
+      },
+      {
+        "championId": 24,
+        "id": "Jax",
+        "name": "Jax",
+        "title": "Grandmaster at Arms",
+        "tags": [
+          "Fighter"
+        ],
+        "level": 17,
+        "points": 159602,
+        "lastPlayTime": 1796976192000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jax.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jax_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jax_13.jpg",
+        "iconicSkinName": "God Staff Jax",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Jax_0.jpg",
+        "iconicSkinNameVi": "Jax Thần Trượng"
+      },
+      {
+        "championId": 202,
+        "id": "Jhin",
+        "name": "Jhin",
+        "title": "the Virtuoso",
+        "tags": [
+          "Marksman",
+          "Mage"
+        ],
+        "level": 16,
+        "points": 147777,
+        "lastPlayTime": 1795344785000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jhin.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jhin_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jhin_3.jpg",
+        "iconicSkinName": "SKT T1 Jhin",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Jhin_0.jpg",
+        "iconicSkinNameVi": "SKT T1 Jhin"
+      },
+      {
+        "championId": 266,
+        "id": "Aatrox",
+        "name": "Aatrox",
+        "title": "the Darkin Blade",
+        "tags": [
+          "Fighter"
+        ],
+        "level": 15,
+        "points": 140929,
+        "lastPlayTime": 1795529769000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aatrox.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_2.jpg",
+        "iconicSkinName": "Mecha Aatrox",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Aatrox_0.jpg",
+        "iconicSkinNameVi": "Aatrox Máy Móc"
+      },
+      {
+        "championId": 145,
+        "id": "Kaisa",
+        "name": "Kai'Sa",
+        "title": "Daughter of the Void",
+        "tags": [
+          "Marksman",
+          "Mage"
+        ],
+        "level": 15,
+        "points": 139297,
+        "lastPlayTime": 1797083251000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kaisa.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_16.jpg",
+        "iconicSkinName": "iG Kai'Sa",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Kaisa_0.jpg",
+        "iconicSkinNameVi": "iG Kai'Sa"
+      },
+      {
+        "championId": 64,
+        "id": "LeeSin",
+        "name": "Lee Sin",
+        "title": "the Blind Monk",
+        "tags": [
+          "Fighter",
+          "Assassin"
+        ],
+        "level": 15,
+        "points": 138000,
+        "lastPlayTime": 1796547300000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/LeeSin.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_11.jpg",
+        "iconicSkinName": "God Fist Lee Sin",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/LeeSin_0.jpg",
+        "iconicSkinNameVi": "Lee Sin Tuyệt Vô Thần"
+      },
+      {
+        "championId": 236,
+        "id": "Lucian",
+        "name": "Lucian",
+        "title": "the Purifier",
+        "tags": [
+          "Marksman",
+          "Assassin"
+        ],
+        "level": 15,
+        "points": 137116,
+        "lastPlayTime": 1792294776000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lucian.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lucian_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lucian_6.jpg",
+        "iconicSkinName": "PROJECT: Lucian",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Lucian_0.jpg",
+        "iconicSkinNameVi": "Siêu Phẩm: Lucian"
+      },
+      {
+        "championId": 412,
+        "id": "Thresh",
+        "name": "Thresh",
+        "title": "the Chain Warden",
+        "tags": [
+          "Support",
+          "Tank"
+        ],
+        "level": 15,
+        "points": 136980,
+        "lastPlayTime": 1797650313000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Thresh.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Thresh_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Thresh_6.jpg",
+        "iconicSkinName": "High Noon Thresh",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Thresh_0.jpg",
+        "iconicSkinNameVi": "Thresh Cao Bồi"
+      },
+      {
+        "championId": 157,
+        "id": "Yasuo",
+        "name": "Yasuo",
+        "title": "the Unforgiven",
+        "tags": [
+          "Fighter",
+          "Assassin"
+        ],
+        "level": 13,
+        "points": 117682,
+        "lastPlayTime": 1796977453000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yasuo.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_9.jpg",
+        "iconicSkinName": "Nightbringer Yasuo",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Yasuo_0.jpg",
+        "iconicSkinNameVi": "Yasuo Quỷ Kiếm"
+      },
+      {
+        "championId": 112,
+        "id": "Viktor",
+        "name": "Viktor",
+        "title": "the Herald of the Arcane",
+        "tags": [
+          "Mage"
+        ],
+        "level": 13,
+        "points": 112863,
+        "lastPlayTime": 1793504277000,
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Viktor.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Viktor_0.jpg",
+        "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Viktor_5.jpg",
+        "iconicSkinName": "PsyOps Viktor",
+        "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Viktor_0.jpg",
+        "iconicSkinNameVi": "Viktor PsyOps"
+      }
+    ],
+    "oldestDustyChampion": {
+      "championId": 166,
+      "id": "Akshan",
+      "name": "Akshan",
+      "title": "the Rogue Sentinel",
+      "tags": [
+        "Marksman",
+        "Assassin"
+      ],
+      "level": 2,
+      "points": 5307,
+      "lastPlayTime": 1761410022000,
+      "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Akshan.png",
+      "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_0.jpg",
+      "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_0.jpg",
+      "iconicSkinName": "Akshan",
+      "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Akshan_0.jpg"
+    },
+    "classDistribution": [
+      {
+        "name": "Mage",
+        "points": 3455757,
+        "percent": 42.3
+      },
+      {
+        "name": "Fighter",
+        "points": 3001526,
+        "percent": 36.7
+      },
+      {
+        "name": "Marksman",
+        "points": 2140203,
+        "percent": 26.2
+      },
+      {
+        "name": "Assassin",
+        "points": 2066885,
+        "percent": 25.3
+      },
+      {
+        "name": "Tank",
+        "points": 2024587,
+        "percent": 24.8
+      },
+      {
+        "name": "Support",
+        "points": 1423306,
+        "percent": 17.4
+      }
+    ]
+  },
+  "challenges": {
+    "totalPoints": {
+      "level": "DIAMOND",
+      "current": 18015,
+      "max": 29680,
+      "percentile": 0.036
+    },
+    "categoryPoints": {
+      "COLLECTION": {
+        "level": "DIAMOND",
+        "current": 3215,
+        "max": 4200,
+        "percentile": 0.046
+      },
+      "IMAGINATION": {
+        "level": "DIAMOND",
+        "current": 2905,
+        "max": 4730,
+        "percentile": 0.048
+      },
+      "TEAMWORK": {
+        "level": "DIAMOND",
+        "current": 3825,
+        "max": 7735,
+        "percentile": 0.014
+      },
+      "EXPERTISE": {
+        "level": "DIAMOND",
+        "current": 3935,
+        "max": 6715,
+        "percentile": 0.044
+      },
+      "VETERANCY": {
+        "level": "DIAMOND",
+        "current": 4135,
+        "max": 6300,
+        "percentile": 0.046
+      }
+    },
+    "preferences": {
+      "bannerAccent": "1",
+      "title": "",
+      "challengeIds": [],
+      "crestBorder": "1",
+      "prestigeCrestBorderLevel": 1
+    },
+    "aramGod": {
+      "authority": {
+        "id": 101000,
+        "nameEn": "ARAM Authority",
+        "nameVi": "Trùm ARAM",
+        "descEn": "Earn progress from challenges in the ARAM Warrior, ARAM Finesse, and ARAM Champion groups",
+        "descVi": "Nhận tiến trình từ thử thách trong các nhóm Chiến Binh ARAM, Kỹ Năng ARAM, Nhà Vô Địch ARAM",
+        "level": "MASTER",
+        "value": 2070,
+        "percentile": 2.3,
+        "achievedTime": 1763824833878,
+        "rankWeight": 7
+      },
+      "isAramGod": true,
+      "challengerCount": 3,
+      "grandmasterCount": 7,
+      "masterCount": 9,
+      "challenges": [
+        {
+          "id": 101304,
+          "nameEn": "Lightning Round",
+          "nameVi": "Thắng Nhanh Không Nhây",
+          "descEn": "Win ARAM games before 13 minutes have passed",
+          "descVi": "Thắng trận ARAM trước phút 13",
+          "level": "CHALLENGER",
+          "value": 168,
+          "percentile": 0.1,
+          "achievedTime": 1769477311086,
+          "rankWeight": 9
+        },
+        {
+          "id": 101203,
+          "nameEn": "Snow Day",
+          "nameVi": "Ngày Tuyết Rơi",
+          "descEn": "Hit snowballs on champions in ARAM",
+          "descVi": "Quăng cầu tuyết trúng tướng trong ARAM ",
+          "level": "CHALLENGER",
+          "value": 30253,
+          "percentile": 0.2,
+          "achievedTime": 1773691801193,
+          "rankWeight": 9
+        },
+        {
+          "id": 101101,
+          "nameEn": "DPS Threat",
+          "nameVi": "Sát Thương Chủ Lực",
+          "descEn": "Deal more than 1800 Damage Per Minute in ARAM games",
+          "descVi": "Gây hơn 1800 Sát Thương mỗi Phút trong ARAM",
+          "level": "CHALLENGER",
+          "value": 1727,
+          "percentile": 0.4,
+          "achievedTime": 1659539048085,
+          "rankWeight": 9
+        },
+        {
+          "id": 101107,
+          "nameEn": "Farm Champs Not Minions",
+          "nameVi": "Farm Tướng Thay Lính",
+          "descEn": "Get Takedowns in ARAM",
+          "descVi": "Tham Gia Hạ Gục trong ARAM",
+          "level": "GRANDMASTER",
+          "value": 158612,
+          "percentile": 0.1,
+          "achievedTime": 1690169481016,
+          "rankWeight": 8
+        },
+        {
+          "id": 101201,
+          "nameEn": "Another Day, Another Bullseye",
+          "nameVi": "Nhắm Chuẩn",
+          "descEn": "Hit skillshots (ranged untargeted abilities) on champions in ARAM",
+          "descVi": "Sử dụng kỹ năng định hướng (kỹ năng tầm xa không chỉ thẳng) trong ARAM",
+          "level": "GRANDMASTER",
+          "value": 208975,
+          "percentile": 0.1,
+          "achievedTime": 1689085038051,
+          "rankWeight": 8
+        },
+        {
+          "id": 101202,
+          "nameEn": "It was a... Near-Hit",
+          "nameVi": "Đó Là... Ép Góc",
+          "descEn": "Dodge skillshots (ranged untargeted abilities) in ARAM",
+          "descVi": "Né kỹ năng định hướng (kỹ năng tầm xa không chỉ thẳng) trong ARAM",
+          "level": "GRANDMASTER",
+          "value": 332997,
+          "percentile": 0.1,
+          "achievedTime": 1691634576457,
+          "rankWeight": 8
+        },
+        {
+          "id": 101303,
+          "nameEn": "Rapid Demolition",
+          "nameVi": "Công Thành Thần Tốc",
+          "descEn": "Take the first turret in ARAM before five minutes have passed",
+          "descVi": "Hạ gục trụ đầu trong ARAM trước phút thứ 5",
+          "level": "GRANDMASTER",
+          "value": 197,
+          "percentile": 0.1,
+          "achievedTime": 1769305147804,
+          "rankWeight": 8
+        },
+        {
+          "id": 101307,
+          "nameEn": "NA-RAM",
+          "nameVi": "Sao Mà Đỡ Được",
+          "descEn": "Win ARAM Games",
+          "descVi": "Thắng trong ARAM",
+          "level": "GRANDMASTER",
+          "value": 2333,
+          "percentile": 0.1,
+          "achievedTime": 1689149436102,
+          "rankWeight": 8
+        },
+        {
+          "id": 101302,
+          "nameEn": "All Random All Flawless",
+          "nameVi": "Thích Ứng Hoàn Hảo",
+          "descEn": "Earn S grades or higher in ARAM",
+          "descVi": "Đạt cấp S trở lên trong ARAM",
+          "level": "GRANDMASTER",
+          "value": 443,
+          "percentile": 0.4,
+          "achievedTime": 1757033960808,
+          "rankWeight": 8
+        },
+        {
+          "id": 101106,
+          "nameEn": "ARAM Eradication",
+          "nameVi": "Hủy Diệt ARAM",
+          "descEn": "Get Pentakills in ARAM",
+          "descVi": "Có Pentakill trong ARAM",
+          "level": "GRANDMASTER",
+          "value": 32,
+          "percentile": 0.6,
+          "achievedTime": 1773174178742,
+          "rankWeight": 8
+        },
+        {
+          "id": 101205,
+          "nameEn": "Free Ticket to Base",
+          "nameVi": "Hồi Sinh Miễn Phí",
+          "descEn": "Successfully Execute to the outer turret before 10 minutes in ARAM",
+          "descVi": "Tự sát bằng trụ ngoài trước phút thứ 10 trong ARAM",
+          "level": "MASTER",
+          "value": 44,
+          "percentile": 0.1,
+          "achievedTime": 1763823899198,
+          "rankWeight": 7
+        },
+        {
+          "id": 101300,
+          "nameEn": "ARAM Champion",
+          "nameVi": "Nhà Vô Địch ARAM",
+          "descEn": "Earn progress from challenges in the ARAM Champion group",
+          "descVi": "Nhận tiến trình từ thử thách trong nhóm Nhà Vô Địch ARAM",
+          "level": "MASTER",
+          "value": 560,
+          "percentile": 0.7,
+          "achievedTime": 1770802289361,
+          "rankWeight": 7
+        },
+        {
+          "id": 101108,
+          "nameEn": "Solo Carry",
+          "nameVi": "Một Mình Gánh Đội",
+          "descEn": "Deal 40% or more of your team's damage to champions in ARAM",
+          "descVi": "Gây 40% sát thương lên tướng của cả đội trong một trận ARAM ",
+          "level": "MASTER",
+          "value": 7,
+          "percentile": 2.2,
+          "achievedTime": 1788963091515,
+          "rankWeight": 7
+        },
+        {
+          "id": 101100,
+          "nameEn": "ARAM Warrior",
+          "nameVi": "Chiến Binh ARAM",
+          "descEn": "Earn progress from challenges in the ARAM Warrior group",
+          "descVi": "Nhận tiến trình từ thử thách trong nhóm Chiến Binh ARAM",
+          "level": "MASTER",
+          "value": 700,
+          "percentile": 3,
+          "achievedTime": 1788964317663,
+          "rankWeight": 7
+        },
+        {
+          "id": 101200,
+          "nameEn": "ARAM Finesse",
+          "nameVi": "Kỹ Năng ARAM",
+          "descEn": "Earn progress from challenges in the ARAM Finesse group",
+          "descVi": "Nhận tiến trình từ thử thách trong nhóm Kỹ Năng ARAM",
+          "level": "MASTER",
+          "value": 510,
+          "percentile": 3.1,
+          "achievedTime": 1691636025363,
+          "rankWeight": 7
+        },
+        {
+          "id": 101204,
+          "nameEn": "Free Money",
+          "nameVi": "Xin Chút Tiền Lẻ",
+          "descEn": "Kill minions in ARAM",
+          "descVi": "Kết liễu lính trong ARAM",
+          "level": "MASTER",
+          "value": 188571,
+          "percentile": 3.2,
+          "achievedTime": 1694418151574,
+          "rankWeight": 7
+        },
+        {
+          "id": 101104,
+          "nameEn": "Bad Medicine",
+          "nameVi": "Hết Thuốc Chữa",
+          "descEn": "Kill opponents who recently received a health pack in ARAM",
+          "descVi": "Hạ gục kẻ địch vừa được hồi máu bởi điểm hồi máu trong ARAM",
+          "level": "MASTER",
+          "value": 565,
+          "percentile": 3.7,
+          "achievedTime": 1701151607582,
+          "rankWeight": 7
+        },
+        {
+          "id": 101103,
+          "nameEn": "ARAM Legend",
+          "nameVi": "Huyền Thoại ARAM",
+          "descEn": "Go Legendary in ARAM games",
+          "descVi": "Trở thành Huyền Thoại trong ARAM",
+          "level": "MASTER",
+          "value": 16,
+          "percentile": 3.8,
+          "achievedTime": 1789180916514,
+          "rankWeight": 7
+        },
+        {
+          "id": 101105,
+          "nameEn": "No Hiding",
+          "nameVi": "Nấp Đâu Cho Thoát",
+          "descEn": "Kill enemies near one of their own turrets in ARAM",
+          "descVi": "Hạ gục kẻ địch gần trụ địch trong ARAM",
+          "level": "MASTER",
+          "value": 9313,
+          "percentile": 4.1,
+          "achievedTime": 1700453667504,
+          "rankWeight": 7
+        },
+        {
+          "id": 101305,
+          "nameEn": "Active Participant",
+          "nameVi": "Đóng Góp Tích Cực",
+          "descEn": "Have over 90% Kill Participation in ARAM games",
+          "descVi": "Tham gia hạ gục trên 90% số mạng trong ARAM",
+          "level": "DIAMOND",
+          "value": 204,
+          "percentile": 0.3,
+          "achievedTime": 1770801053839,
+          "rankWeight": 6
+        },
+        {
+          "id": 101301,
+          "nameEn": "All Random All Champions",
+          "nameVi": "Thích Ứng Mọi Tướng",
+          "descEn": "Earn an S- grade or higher on different champions in ARAM",
+          "descVi": "Đạt cấp S- trở lên với nhiều tướng trong ARAM",
+          "level": "DIAMOND",
+          "value": 142,
+          "percentile": 1.2,
+          "achievedTime": 1730983209375,
+          "rankWeight": 6
+        },
+        {
+          "id": 101306,
+          "nameEn": "Can't Touch This",
+          "nameVi": "Sao Mà Đỡ Được",
+          "descEn": "Win ARAM games without being killed by an enemy champion (you can still be executed)",
+          "descVi": "Thắng ARAM mà không bị hạ gục bởi tướng địch (vẫn có thể tự sát)",
+          "level": "PLATINUM",
+          "value": 1,
+          "percentile": 4.9,
+          "achievedTime": 1726756383701,
+          "rankWeight": 5
+        },
+        {
+          "id": 101206,
+          "nameEn": "Pop Goes the Poro",
+          "nameVi": "Poro Nổ",
+          "descEn": "Cause a Poro to explode in ARAM",
+          "descVi": "Khiến Poro phát nổ trong ARAM",
+          "level": "BRONZE",
+          "value": 1,
+          "percentile": 9.8,
+          "achievedTime": 1658912954399,
+          "rankWeight": 2
+        }
+      ]
+    },
+    "topLifetimeChallenges": [
+      {
+        "id": 2023005,
+        "nameEn": "Can Run, Can't Hide: 2023",
+        "nameVi": "Không Trốn Được Đâu: 2023",
+        "descEn": "Kill enemies near one of their own turrets in ARAM",
+        "descVi": "Hạ gục kẻ địch gần trụ địch trong ARAM",
+        "level": "CHALLENGER",
+        "value": 1729,
+        "percentile": 0,
+        "achievedTime": 1684772842886,
+        "rankWeight": 9
+      },
+      {
+        "id": 2023015,
+        "nameEn": "In Delightful Agony: 2023",
+        "nameVi": "Khát Máu: 2023",
+        "descEn": "Get First Bloods",
+        "descVi": "Có Chiến Công Đầu",
+        "level": "CHALLENGER",
+        "value": 18,
+        "percentile": 0,
+        "achievedTime": 1703389202223,
+        "rankWeight": 9
+      },
+      {
+        "id": 601003,
+        "nameEn": "Double Down",
+        "nameVi": "Ăn Cú Đúp",
+        "descEn": "Get double kills",
+        "descVi": "Đạt double kill",
+        "level": "CHALLENGER",
+        "value": 524,
+        "percentile": 0,
+        "achievedTime": 1720413602539,
+        "rankWeight": 9
+      },
+      {
+        "id": 601002,
+        "nameEn": "Dancing Shoes",
+        "nameVi": "Né Như Lươn",
+        "descEn": "Dodge five skillshots (ranged untargeted abilities) within eight seconds",
+        "descVi": "Né 5 chiêu thức định hướng (kỹ năng tầm xa không chỉ định) trong vòng 8 giây",
+        "level": "CHALLENGER",
+        "value": 4290,
+        "percentile": 0,
+        "achievedTime": 1716973806952,
+        "rankWeight": 9
+      },
+      {
+        "id": 601005,
+        "nameEn": "Outplaying the Odds",
+        "nameVi": "Vượt Qua Khó Khăn",
+        "descEn": "Get kills while more enemy champions than friendly ones are nearby",
+        "descVi": "Có hạ gục khi xung quanh có nhiều tướng địch hơn tướng đồng minh",
+        "level": "CHALLENGER",
+        "value": 139,
+        "percentile": 0,
+        "achievedTime": 1741700050074,
+        "rankWeight": 9
+      },
+      {
+        "id": 601004,
+        "nameEn": "The Wall",
+        "nameVi": "Bức Tường Vững Chãi",
+        "descEn": "Take 10000 pre-mitigation damage from champions in a single fight without dying",
+        "descVi": "Nhận 10.000 sát thương trước giảm thiểu từ tướng trong một giao tranh mà không bị hạ gục",
+        "level": "CHALLENGER",
+        "value": 505,
+        "percentile": 0,
+        "achievedTime": 1719415700847,
+        "rankWeight": 9
+      },
+      {
+        "id": 601006,
+        "nameEn": "I've Got You!",
+        "nameVi": "Đã Có Tôi Đây!",
+        "descEn": "Save an ally who would have otherwise taken lethal damage with a heal or shield",
+        "descVi": "Cứu sống một đồng đội lẽ ra đã bị hạ gục với hồi máu hoặc lá chắn",
+        "level": "CHALLENGER",
+        "value": 429,
+        "percentile": 0,
+        "achievedTime": 1716285819991,
+        "rankWeight": 9
+      },
+      {
+        "id": 2023006,
+        "nameEn": "Perfect Aim: 2023",
+        "nameVi": "Thiện Xạ: 2023",
+        "descEn": "Hit snowballs on champions in ARAM",
+        "descVi": "Quăng cầu tuyết trúng tướng trong ARAM",
+        "level": "CHALLENGER",
+        "value": 5494,
+        "percentile": 0.3,
+        "achievedTime": 1676458260212,
+        "rankWeight": 9
+      },
+      {
+        "id": 2023001,
+        "nameEn": "Death Fears Me: 2023",
+        "nameVi": "Thần Chết Phải Sợ Ta: 2023",
+        "descEn": "Win games with 0 deaths and at least 30% kill participation",
+        "descVi": "Chiến thắng mà không bị hạ gục và đóng góp hơn 30% số mạng của đội",
+        "level": "CHALLENGER",
+        "value": 17,
+        "percentile": 0.4,
+        "achievedTime": 1676192901712,
+        "rankWeight": 9
+      },
+      {
+        "id": 2024106,
+        "nameEn": "Wurm Fishing: 2024 Split 1",
+        "nameVi": "Bắt Giun: 2024 Kỳ 1",
+        "descEn": "Takedown Barons",
+        "descVi": "Hạ Gục Baron",
+        "level": "GRANDMASTER",
+        "value": 67,
+        "percentile": 0,
+        "achievedTime": 1715423324407,
+        "rankWeight": 8
+      },
+      {
+        "id": 501003,
+        "nameEn": "Well-Rounded Traveller",
+        "nameVi": "Nhà Du Hành",
+        "descEn": "Achieve milestone 15 or greater on an Eternal",
+        "descVi": "Đạt mốc 15 trở lên của một Thần Hỏa",
+        "level": "GRANDMASTER",
+        "value": 42,
+        "percentile": 0.1,
+        "achievedTime": 1746159819733,
+        "rankWeight": 8
+      },
+      {
+        "id": 600006,
+        "nameEn": "Been Here a While",
+        "nameVi": "Sống Lâu Lên Lão Làng",
+        "descEn": "Increase your summoner level",
+        "descVi": "Tăng cấp độ anh hùng",
+        "level": "GRANDMASTER",
+        "value": 904,
+        "percentile": 0.1,
+        "achievedTime": 1655823751755,
+        "rankWeight": 8
+      }
+    ]
+  },
+  "recentStats": {
+    "gamesAnalyzed": 149,
+    "wins": 100,
+    "losses": 49,
+    "winRate": 67,
+    "totalHours": 65.6,
+    "totalTimeDeadMinutes": 349,
+    "avgKda": 2.57,
+    "avgKills": 3.8,
+    "avgDeaths": 4.9,
+    "avgAssists": 8.6,
+    "totalKills": 573,
+    "totalDeaths": 723,
+    "totalAssists": 1287,
+    "totalDamage": 2441998,
+    "totalGold": 1500826,
+    "totalCS": 20422,
+    "totalVision": 5945,
+    "totalWardsPlaced": 2444,
+    "totalEnemyMissingPings": 709,
+    "firstBloods": 4,
+    "multikills": {
+      "doubles": 34,
+      "triples": 2,
+      "quadras": 0,
+      "pentas": 0
+    },
+    "longestWinStreak": 7,
+    "longestLossStreak": 4,
+    "queueBreakdown": [
+      {
+        "name": "Normal Draft",
+        "count": 122
+      },
+      {
+        "name": "Ranked Flex",
+        "count": 23
+      },
+      {
+        "name": "Ranked Solo/Duo",
+        "count": 4
+      }
+    ],
+    "laneBreakdown": [
+      {
+        "lane": "TOP",
+        "count": 70
+      },
+      {
+        "lane": "UTILITY",
+        "count": 44
+      },
+      {
+        "lane": "MIDDLE",
+        "count": 22
+      },
+      {
+        "lane": "JUNGLE",
+        "count": 12
+      },
+      {
+        "lane": "BOTTOM",
+        "count": 1
+      }
+    ],
+    "hourBuckets": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      13,
+      14,
+      0,
+      0,
+      2,
+      9,
+      9,
+      1,
+      0,
+      0,
+      3,
+      79,
+      18,
+      0,
+      0
+    ],
+    "dayBuckets": [
+      18,
+      10,
+      11,
+      21,
+      14,
+      52,
+      23
+    ],
+    "peakHour": 20,
+    "nightOwlPercent": 0,
+    "topRecentChampions": [
+      {
+        "id": "Swain",
+        "name": "Swain",
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Swain.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Swain_0.jpg",
+        "games": 9,
+        "wins": 7,
+        "kills": 39,
+        "deaths": 46,
+        "assists": 112,
+        "damage": 175402,
+        "winRate": 78,
+        "avgKda": 3.28,
+        "avgKills": 4.3,
+        "avgDeaths": 5.1,
+        "avgAssists": 12.4
+      },
+      {
+        "id": "Nasus",
+        "name": "Nasus",
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nasus.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nasus_0.jpg",
+        "games": 8,
+        "wins": 7,
+        "kills": 38,
+        "deaths": 24,
+        "assists": 31,
+        "damage": 118452,
+        "winRate": 88,
+        "avgKda": 2.88,
+        "avgKills": 4.8,
+        "avgDeaths": 3,
+        "avgAssists": 3.9
+      },
+      {
+        "id": "DrMundo",
+        "name": "Dr. Mundo",
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/DrMundo.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/DrMundo_0.jpg",
+        "games": 8,
+        "wins": 5,
+        "kills": 24,
+        "deaths": 35,
+        "assists": 68,
+        "damage": 184230,
+        "winRate": 63,
+        "avgKda": 2.63,
+        "avgKills": 3,
+        "avgDeaths": 4.4,
+        "avgAssists": 8.5
+      },
+      {
+        "id": "Aatrox",
+        "name": "Aatrox",
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aatrox.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_0.jpg",
+        "games": 8,
+        "wins": 5,
+        "kills": 23,
+        "deaths": 36,
+        "assists": 39,
+        "damage": 110332,
+        "winRate": 63,
+        "avgKda": 1.72,
+        "avgKills": 2.9,
+        "avgDeaths": 4.5,
+        "avgAssists": 4.9
+      },
+      {
+        "id": "Sion",
+        "name": "Sion",
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sion.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sion_0.jpg",
+        "games": 8,
+        "wins": 5,
+        "kills": 36,
+        "deaths": 34,
+        "assists": 68,
+        "damage": 161955,
+        "winRate": 63,
+        "avgKda": 3.06,
+        "avgKills": 4.5,
+        "avgDeaths": 4.3,
+        "avgAssists": 8.5
+      },
+      {
+        "id": "Rumble",
+        "name": "Rumble",
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rumble.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Rumble_0.jpg",
+        "games": 5,
+        "wins": 3,
+        "kills": 22,
+        "deaths": 42,
+        "assists": 56,
+        "damage": 106044,
+        "winRate": 60,
+        "avgKda": 1.86,
+        "avgKills": 4.4,
+        "avgDeaths": 8.4,
+        "avgAssists": 11.2
+      },
+      {
+        "id": "Tristana",
+        "name": "Tristana",
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Tristana.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Tristana_0.jpg",
+        "games": 4,
+        "wins": 4,
+        "kills": 9,
+        "deaths": 3,
+        "assists": 15,
+        "damage": 30745,
+        "winRate": 100,
+        "avgKda": 8,
+        "avgKills": 2.3,
+        "avgDeaths": 0.8,
+        "avgAssists": 3.8
+      },
+      {
+        "id": "Camille",
+        "name": "Camille",
+        "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Camille.png",
+        "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Camille_0.jpg",
+        "games": 4,
+        "wins": 3,
+        "kills": 14,
+        "deaths": 44,
+        "assists": 46,
+        "damage": 67778,
+        "winRate": 75,
+        "avgKda": 1.36,
+        "avgKills": 3.5,
+        "avgDeaths": 11,
+        "avgAssists": 11.5
+      }
+    ],
+    "topDuos": [
+      {
+        "gameName": "Remonn",
+        "tagLine": "n9hq",
+        "riotId": "Remonn#n9hq",
+        "games": 138,
+        "wins": 91,
+        "winRate": 66,
+        "favoriteChampion": "Aphelios",
+        "favoriteChampionIcon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aphelios.png"
+      },
+      {
+        "gameName": "Vitlee",
+        "tagLine": "duck",
+        "riotId": "Vitlee#duck",
+        "games": 131,
+        "wins": 84,
+        "winRate": 64,
+        "favoriteChampion": "JarvanIV",
+        "favoriteChampionIcon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/JarvanIV.png"
+      },
+      {
+        "gameName": "khoawawa",
+        "tagLine": "4532",
+        "riotId": "khoawawa#4532",
+        "games": 89,
+        "wins": 66,
+        "winRate": 74,
+        "favoriteChampion": "Swain",
+        "favoriteChampionIcon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Swain.png"
+      },
+      {
+        "gameName": "varlungtung",
+        "tagLine": "vn2",
+        "riotId": "varlungtung#vn2",
+        "games": 39,
+        "wins": 22,
+        "winRate": 56,
+        "favoriteChampion": "Ryze",
+        "favoriteChampionIcon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ryze.png"
+      },
+      {
+        "gameName": "Bennn",
+        "tagLine": "Nhan",
+        "riotId": "Bennn#Nhan",
+        "games": 13,
+        "wins": 11,
+        "winRate": 85,
+        "favoriteChampion": "Zed",
+        "favoriteChampionIcon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zed.png"
+      },
+      {
+        "gameName": "Đau Như NYC",
+        "tagLine": "LIDAP",
+        "riotId": "Đau Như NYC#LIDAP",
+        "games": 7,
+        "wins": 5,
+        "winRate": 71,
+        "favoriteChampion": "Ahri",
+        "favoriteChampionIcon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ahri.png"
+      }
+    ],
+    "recentStreakDots": [
+      {
+        "win": true,
+        "championName": "Lulu",
+        "kda": "3/6/12",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": false,
+        "championName": "Kai'Sa",
+        "kda": "7/8/13",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": false,
+        "championName": "Dr. Mundo",
+        "kda": "1/2/0",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "Sion",
+        "kda": "5/3/8",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "Mordekaiser",
+        "kda": "9/3/11",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": false,
+        "championName": "Rumble",
+        "kda": "6/7/6",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "Annie",
+        "kda": "1/5/13",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": false,
+        "championName": "Shen",
+        "kda": "3/10/16",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "K'Sante",
+        "kda": "1/7/11",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "Annie",
+        "kda": "13/7/15",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": false,
+        "championName": "Braum",
+        "kda": "0/8/12",
+        "queueName": "Ranked Flex"
+      },
+      {
+        "win": true,
+        "championName": "Locke",
+        "kda": "4/2/5",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": false,
+        "championName": "Thresh",
+        "kda": "2/2/5",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "Gwen",
+        "kda": "7/6/8",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "Pantheon",
+        "kda": "3/6/11",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "Teemo",
+        "kda": "1/0/10",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "Ornn",
+        "kda": "3/0/10",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "Renata Glasc",
+        "kda": "1/2/11",
+        "queueName": "Ranked Solo/Duo"
+      },
+      {
+        "win": true,
+        "championName": "Swain",
+        "kda": "7/9/29",
+        "queueName": "Ranked Solo/Duo"
+      },
+      {
+        "win": true,
+        "championName": "Teemo",
+        "kda": "1/5/1",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": false,
+        "championName": "Malphite",
+        "kda": "1/2/1",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "Nasus",
+        "kda": "1/0/0",
+        "queueName": "Ranked Flex"
+      },
+      {
+        "win": true,
+        "championName": "Sion",
+        "kda": "6/2/18",
+        "queueName": "Ranked Flex"
+      },
+      {
+        "win": false,
+        "championName": "Aatrox",
+        "kda": "2/4/1",
+        "queueName": "Normal Draft"
+      },
+      {
+        "win": true,
+        "championName": "Dr. Mundo",
+        "kda": "3/2/8",
+        "queueName": "Normal Draft"
+      }
+    ],
+    "highlights": {
+      "finalGame": {
+        "matchId": "VN2_1670349815",
+        "gameCreation": 1797083480522,
+        "gameDuration": 1922,
+        "queueId": 400,
+        "queueName": "Normal Draft",
+        "win": true,
+        "championId": 117,
+        "championName": "Lulu",
+        "championKey": "Lulu",
+        "championIcon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lulu.png",
+        "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lulu_0.jpg",
+        "kills": 3,
+        "deaths": 6,
+        "assists": 12,
+        "kda": 2.5,
+        "cs": 165,
+        "damage": 13888,
+        "gold": 10490,
+        "visionScore": 31,
+        "killParticipation": 44,
+        "timeSpentDead": 219,
+        "pentaKills": 0,
+        "quadraKills": 0,
+        "tripleKills": 0,
+        "items": [
+          {
+            "id": 2065,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2065.png"
+          },
+          {
+            "id": 3190,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3190.png"
+          },
+          {
+            "id": 3009,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3009.png"
+          },
+          {
+            "id": 1031,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1031.png"
+          },
+          {
+            "id": 3504,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3504.png"
+          },
+          {
+            "id": 3916,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3916.png"
+          },
+          {
+            "id": 3340,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3340.png"
+          }
+        ],
+        "position": "TOP"
+      },
+      "bestCarryGame": {
+        "matchId": "VN2_1531221151",
+        "gameCreation": 1785984611175,
+        "gameDuration": 1685,
+        "queueId": 400,
+        "queueName": "Normal Draft",
+        "win": true,
+        "championId": 147,
+        "championName": "Seraphine",
+        "championKey": "Seraphine",
+        "championIcon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Seraphine.png",
+        "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Seraphine_0.jpg",
+        "kills": 0,
+        "deaths": 1,
+        "assists": 23,
+        "kda": 23,
+        "cs": 29,
+        "damage": 10290,
+        "gold": 10411,
+        "visionScore": 68,
+        "killParticipation": 61,
+        "timeSpentDead": 0,
+        "pentaKills": 0,
+        "quadraKills": 0,
+        "tripleKills": 0,
+        "items": [
+          {
+            "id": 3870,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3870.png"
+          },
+          {
+            "id": 3109,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3109.png"
+          },
+          {
+            "id": 2530,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2530.png"
+          },
+          {
+            "id": 3158,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3158.png"
+          },
+          {
+            "id": 6620,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6620.png"
+          },
+          {
+            "id": 3113,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3113.png"
+          },
+          {
+            "id": 3364,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
+          }
+        ],
+        "position": "UTILITY"
+      },
+      "highestDamageGame": {
+        "matchId": "VN2_1593652381",
+        "gameCreation": 1790687624466,
+        "gameDuration": 2517,
+        "queueId": 400,
+        "queueName": "Normal Draft",
+        "win": false,
+        "championId": 36,
+        "championName": "Dr. Mundo",
+        "championKey": "DrMundo",
+        "championIcon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/DrMundo.png",
+        "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/DrMundo_0.jpg",
+        "kills": 5,
+        "deaths": 10,
+        "assists": 8,
+        "kda": 1.3,
+        "cs": 270,
+        "damage": 43783,
+        "gold": 15382,
+        "visionScore": 33,
+        "killParticipation": 26,
+        "timeSpentDead": 368,
+        "pentaKills": 0,
+        "quadraKills": 0,
+        "tripleKills": 0,
+        "items": [
+          {
+            "id": 3748,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3748.png"
+          },
+          {
+            "id": 3143,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3143.png"
+          },
+          {
+            "id": 3047,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png"
+          },
+          {
+            "id": 3084,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3084.png"
+          },
+          {
+            "id": 3065,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3065.png"
+          },
+          {
+            "id": 3211,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3211.png"
+          },
+          {
+            "id": 3340,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3340.png"
+          }
+        ],
+        "position": "TOP"
+      },
+      "grayScreenGame": {
+        "matchId": "VN2_1563152748",
+        "gameCreation": 1787971102053,
+        "gameDuration": 1953,
+        "queueId": 400,
+        "queueName": "Normal Draft",
+        "win": false,
+        "championId": 164,
+        "championName": "Camille",
+        "championKey": "Camille",
+        "championIcon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Camille.png",
+        "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Camille_0.jpg",
+        "kills": 3,
+        "deaths": 16,
+        "assists": 9,
+        "kda": 0.75,
+        "cs": 33,
+        "damage": 15107,
+        "gold": 9785,
+        "visionScore": 91,
+        "killParticipation": 39,
+        "timeSpentDead": 441,
+        "pentaKills": 0,
+        "quadraKills": 0,
+        "tripleKills": 0,
+        "items": [
+          {
+            "id": 3877,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3877.png"
+          },
+          {
+            "id": 6610,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6610.png"
+          },
+          {
+            "id": 3047,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png"
+          },
+          {
+            "id": 3053,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3053.png"
+          },
+          {
+            "id": 3134,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3134.png"
+          },
+          {
+            "id": 2022,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2022.png"
+          },
+          {
+            "id": 3364,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
+          }
+        ],
+        "position": "UTILITY"
+      },
+      "longestGame": {
+        "matchId": "VN2_1596092465",
+        "gameCreation": 1790949282148,
+        "gameDuration": 2919,
+        "queueId": 400,
+        "queueName": "Normal Draft",
+        "win": false,
+        "championId": 34,
+        "championName": "Anivia",
+        "championKey": "Anivia",
+        "championIcon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Anivia.png",
+        "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Anivia_0.jpg",
+        "kills": 3,
+        "deaths": 12,
+        "assists": 19,
+        "kda": 1.83,
+        "cs": 65,
+        "damage": 15888,
+        "gold": 14612,
+        "visionScore": 178,
+        "killParticipation": 46,
+        "timeSpentDead": 373,
+        "pentaKills": 0,
+        "quadraKills": 0,
+        "tripleKills": 0,
+        "items": [
+          {
+            "id": 3190,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3190.png"
+          },
+          {
+            "id": 3869,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3869.png"
+          },
+          {
+            "id": 4005,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4005.png"
+          },
+          {
+            "id": 3165,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3165.png"
+          },
+          {
+            "id": 3009,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3009.png"
+          },
+          {
+            "id": 2524,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2524.png"
+          },
+          {
+            "id": 3364,
+            "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
+          }
+        ],
+        "position": "UTILITY"
+      }
+    }
+  }
+}
