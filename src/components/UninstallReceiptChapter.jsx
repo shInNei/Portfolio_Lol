@@ -97,10 +97,13 @@ export default function UninstallReceiptChapter({ data }) {
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <button
-            onClick={() => setStamped((prev) => !prev)}
+            onClick={() => {
+              if (!stamped) setStamped(true);
+            }}
+            disabled={stamped}
             className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm transition-all shadow-lg ${
               stamped
-                ? 'bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 hover:bg-emerald-500/30'
+                ? 'bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 cursor-default opacity-90'
                 : 'bg-gradient-to-r from-hextech-gold to-amber-300 text-rift-950 hover:brightness-110 hover:scale-[1.02]'
             }`}
           >

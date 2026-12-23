@@ -123,7 +123,7 @@ export const personalNotes = {
         },
         bgSplash: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Fiora_31.jpg',
         skinLabel: 'iG Fiora (Worlds 2018)',
-        videoId: 'r7dAJi7UAnE',
+        videoId: 'sJelxiW_gDM',
         radial: 'radial-gradient(ellipse_at_top,rgba(226,232,240,0.2),transparent_60%)',
       },
       {
@@ -141,7 +141,7 @@ export const personalNotes = {
         },
         bgSplash: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Camille_10.jpg',
         skinLabel: 'iG Camille (Worlds 2018)',
-        videoId: 'aXBsS9UedYY',
+        videoId: 'O5SVtwY1H0c',
         radial: 'radial-gradient(ellipse_at_top,rgba(148,163,184,0.22),transparent_60%)',
       },
       {
@@ -177,7 +177,7 @@ export const personalNotes = {
         },
         bgSplash: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_16.jpg',
         skinLabel: "iG Kai'Sa (Worlds 2018)",
-        videoId: '_xszcgtruW0',
+        videoId: 'R6Spccnf3qw',
         radial: 'radial-gradient(ellipse_at_top,rgba(168,85,247,0.18),transparent_60%)',
       },
       {
