@@ -486,7 +486,8 @@
         "value": 2070,
         "percentile": 2.3,
         "achievedTime": 1763824833878,
-        "rankWeight": 7
+        "rankWeight": 7,
+        "nameJa": "ランダムミッドの支配者"
       },
       "isAramGod": true,
       "challengerCount": 3,
@@ -503,7 +504,8 @@
           "value": 168,
           "percentile": 0.1,
           "achievedTime": 1769477311086,
-          "rankWeight": 9
+          "rankWeight": 9,
+          "nameJa": "スピード ラウンド"
         },
         {
           "id": 101203,
@@ -515,7 +517,8 @@
           "value": 30253,
           "percentile": 0.2,
           "achievedTime": 1773691801193,
-          "rankWeight": 9
+          "rankWeight": 9,
+          "nameJa": "雪遊び"
         },
         {
           "id": 101101,
@@ -527,7 +530,8 @@
           "value": 1727,
           "percentile": 0.4,
           "achievedTime": 1659539048085,
-          "rankWeight": 9
+          "rankWeight": 9,
+          "nameJa": "DPSの脅威"
         },
         {
           "id": 101107,
@@ -539,7 +543,8 @@
           "value": 158612,
           "percentile": 0.1,
           "achievedTime": 1690169481016,
-          "rankWeight": 8
+          "rankWeight": 8,
+          "nameJa": "チャンピオンファーマー"
         },
         {
           "id": 101201,
@@ -551,7 +556,8 @@
           "value": 208975,
           "percentile": 0.1,
           "achievedTime": 1689085038051,
-          "rankWeight": 8
+          "rankWeight": 8,
+          "nameJa": "今日もバッチリ決めてやる"
         },
         {
           "id": 101202,
@@ -563,7 +569,8 @@
           "value": 332997,
           "percentile": 0.1,
           "achievedTime": 1691634576457,
-          "rankWeight": 8
+          "rankWeight": 8,
+          "nameJa": "間一髪"
         },
         {
           "id": 101303,
@@ -575,7 +582,8 @@
           "value": 197,
           "percentile": 0.1,
           "achievedTime": 1769305147804,
-          "rankWeight": 8
+          "rankWeight": 8,
+          "nameJa": "迅速撃破"
         },
         {
           "id": 101307,
@@ -587,7 +595,8 @@
           "value": 2333,
           "percentile": 0.1,
           "achievedTime": 1689149436102,
-          "rankWeight": 8
+          "rankWeight": 8,
+          "nameJa": "NA-RAM"
         },
         {
           "id": 101302,
@@ -599,7 +608,8 @@
           "value": 443,
           "percentile": 0.4,
           "achievedTime": 1757033960808,
-          "rankWeight": 8
+          "rankWeight": 8,
+          "nameJa": "オールランダム オールフローレス"
         },
         {
           "id": 101106,
@@ -611,7 +621,8 @@
           "value": 32,
           "percentile": 0.6,
           "achievedTime": 1773174178742,
-          "rankWeight": 8
+          "rankWeight": 8,
+          "nameJa": "ランダムミッドの根絶者"
         },
         {
           "id": 101205,
@@ -623,7 +634,8 @@
           "value": 44,
           "percentile": 0.1,
           "achievedTime": 1763823899198,
-          "rankWeight": 7
+          "rankWeight": 7,
+          "nameJa": "本拠地行きの無料チケット"
         },
         {
           "id": 101300,
@@ -635,7 +647,8 @@
           "value": 560,
           "percentile": 0.7,
           "achievedTime": 1770802289361,
-          "rankWeight": 7
+          "rankWeight": 7,
+          "nameJa": "ランダムミッドの王者"
         },
         {
           "id": 101108,
@@ -647,7 +660,8 @@
           "value": 7,
           "percentile": 2.2,
           "achievedTime": 1788963091515,
-          "rankWeight": 7
+          "rankWeight": 7,
+          "nameJa": "ソロキャリー"
         },
         {
           "id": 101100,
@@ -659,7 +673,8 @@
           "value": 700,
           "percentile": 3,
           "achievedTime": 1788964317663,
-          "rankWeight": 7
+          "rankWeight": 7,
+          "nameJa": "ランダムミッドの武人"
         },
         {
           "id": 101200,
@@ -671,7 +686,8 @@
           "value": 510,
           "percentile": 3.1,
           "achievedTime": 1691636025363,
-          "rankWeight": 7
+          "rankWeight": 7,
+          "nameJa": "ランダムミッドの技巧"
         },
         {
           "id": 101204,
@@ -683,7 +699,8 @@
           "value": 188571,
           "percentile": 3.2,
           "achievedTime": 1694418151574,
-          "rankWeight": 7
+          "rankWeight": 7,
+          "nameJa": "フリーマネー"
         },
         {
           "id": 101104,
@@ -695,7 +712,8 @@
           "value": 565,
           "percentile": 3.7,
           "achievedTime": 1701151607582,
-          "rankWeight": 7
+          "rankWeight": 7,
+          "nameJa": "ドクターストップ"
         },
         {
           "id": 101103,
@@ -707,7 +725,8 @@
           "value": 16,
           "percentile": 3.8,
           "achievedTime": 1789180916514,
-          "rankWeight": 7
+          "rankWeight": 7,
+          "nameJa": "ランダムミッドの伝説"
         },
         {
           "id": 101105,
@@ -719,7 +738,8 @@
           "value": 9313,
           "percentile": 4.1,
           "achievedTime": 1700453667504,
-          "rankWeight": 7
+          "rankWeight": 7,
+          "nameJa": "逃げ場はない"
         },
         {
           "id": 101305,
@@ -731,7 +751,8 @@
           "value": 204,
           "percentile": 0.3,
           "achievedTime": 1770801053839,
-          "rankWeight": 6
+          "rankWeight": 6,
+          "nameJa": "積極的参加"
         },
         {
           "id": 101301,
@@ -743,7 +764,8 @@
           "value": 142,
           "percentile": 1.2,
           "achievedTime": 1730983209375,
-          "rankWeight": 6
+          "rankWeight": 6,
+          "nameJa": "オールランダム オールチャンピオン"
         },
         {
           "id": 101306,
@@ -755,7 +777,8 @@
           "value": 1,
           "percentile": 4.9,
           "achievedTime": 1726756383701,
-          "rankWeight": 5
+          "rankWeight": 5,
+          "nameJa": "もはや無敵"
         },
         {
           "id": 101206,
@@ -767,7 +790,8 @@
           "value": 1,
           "percentile": 9.8,
           "achievedTime": 1658912954399,
-          "rankWeight": 2
+          "rankWeight": 2,
+          "nameJa": "はじけるポロ"
         }
       ]
     },

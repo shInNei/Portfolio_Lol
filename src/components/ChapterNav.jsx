@@ -4,13 +4,19 @@ import { Globe } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const CHAPTERS = [
-  { id: 'prologue', vi: 'Mở Đầu', en: 'Prologue' },
-  { id: 'numbers', vi: '10 Năm & Rank', en: 'Decade & Rank' },
-  { id: 'hall-of-fame', vi: 'Tướng Tủ', en: 'Hall of Fame' },
-  { id: 'aram-god', vi: 'Chiến Thần ARAM', en: 'ARAM God' },
-  { id: 'squad', vi: 'Đồng Đội', en: 'The Squad' },
-  { id: 'esports', vi: 'LoL Esports', en: 'LoL Esports' },
-  { id: 'receipt', vi: 'Lời Kết', en: 'Farewell' },
+  { id: 'prologue', vi: 'Mở Đầu', en: 'Prologue', jp: 'プロローグ' },
+  { id: 'numbers', vi: '10 Năm & Rank', en: 'Decade & Rank', jp: '10年の軌跡' },
+  { id: 'hall-of-fame', vi: 'Tướng Tủ', en: 'Hall of Fame', jp: '殿堂入り' },
+  { id: 'aram-god', vi: 'Chiến Thần ARAM', en: 'ARAM God', jp: 'ARAMの神' },
+  { id: 'squad', vi: 'Đồng Đội', en: 'The Squad', jp: '戦友たち' },
+  { id: 'esports', vi: 'LoL Esports', en: 'LoL Esports', jp: 'LoL Esports' },
+  { id: 'receipt', vi: 'Lời Kết', en: 'Farewell', jp: 'おわりに' },
+];
+
+const LANG_OPTIONS = [
+  { code: 'vi', label: 'VI' },
+  { code: 'en', label: 'EN' },
+  { code: 'jp', label: 'JP' },
 ];
 
 export default function ChapterNav() {
@@ -46,7 +52,7 @@ export default function ChapterNav() {
         className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-hextech-cyan via-hextech-gold to-amber-200 origin-left z-50 print:hidden"
       />
 
-      {/* Right-top VI / EN Language Switcher */}
+      {/* Right-top VI / EN / JP Language Switcher */}
       <div className="fixed top-5 right-5 z-50 print:hidden">
         <div
           role="group"
@@ -54,26 +60,19 @@ export default function ChapterNav() {
           className="inline-flex items-center gap-1 p-1 rounded-full bg-rift-900/90 border border-hextech-gold/35 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
         >
           <Globe className="w-3.5 h-3.5 text-hextech-gold ml-2 mr-0.5" />
-          <button
-            onClick={() => setLang('vi')}
-            className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider transition-all ${
-              lang === 'vi'
-                ? 'bg-hextech-gold text-rift-950 shadow-sm'
-                : 'text-slate-300 hover:text-hextech-bright'
-            }`}
-          >
-            VI
-          </button>
-          <button
-            onClick={() => setLang('en')}
-            className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider transition-all ${
-              lang === 'en'
-                ? 'bg-hextech-gold text-rift-950 shadow-sm'
-                : 'text-slate-300 hover:text-hextech-bright'
-            }`}
-          >
-            EN
-          </button>
+          {LANG_OPTIONS.map((opt) => (
+            <button
+              key={opt.code}
+              onClick={() => setLang(opt.code)}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider transition-all ${
+                lang === opt.code
+                  ? 'bg-hextech-gold text-rift-950 shadow-sm'
+                  : 'text-slate-300 hover:text-hextech-bright'
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -97,7 +96,7 @@ export default function ChapterNav() {
                     : 'text-slate-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0'
                 }`}
               >
-                {ch[lang]}
+                {ch[lang] || ch.en}
               </span>
               <span
                 className={`block rounded-full transition-all duration-300 ${

@@ -1,19 +1,25 @@
+function getLocale(lang) {
+  if (lang === 'vi') return 'vi-VN';
+  if (lang === 'jp') return 'ja-JP';
+  return 'en-US';
+}
+
 export function formatNumber(n, lang = 'vi') {
   if (n == null || Number.isNaN(n)) return '0';
-  return new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US').format(n);
+  return new Intl.NumberFormat(getLocale(lang)).format(n);
 }
 
 export function formatDuration(seconds, lang = 'vi') {
   const m = Math.floor((seconds || 0) / 60);
   const s = Math.floor((seconds || 0) % 60);
-  return lang === 'vi'
-    ? `${m}p ${String(s).padStart(2, '0')}s`
-    : `${m}m ${String(s).padStart(2, '0')}s`;
+  if (lang === 'vi') return `${m}p ${String(s).padStart(2, '0')}s`;
+  if (lang === 'jp') return `${m}分${String(s).padStart(2, '0')}秒`;
+  return `${m}m ${String(s).padStart(2, '0')}s`;
 }
 
 export function formatDateVN(ts, lang = 'vi') {
   if (!ts) return '';
-  return new Intl.DateTimeFormat(lang === 'vi' ? 'vi-VN' : 'en-US', {
+  return new Intl.DateTimeFormat(getLocale(lang), {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -25,7 +31,7 @@ export function formatDateVN(ts, lang = 'vi') {
 
 export function formatShortDateVN(ts, lang = 'vi') {
   if (!ts) return '';
-  return new Intl.DateTimeFormat(lang === 'vi' ? 'vi-VN' : 'en-US', {
+  return new Intl.DateTimeFormat(getLocale(lang), {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -56,23 +62,6 @@ export const TIER_STYLES = {
   CHALLENGER: { text: 'text-amber-300', border: 'border-amber-300/50', glow: 'from-amber-300/30', badge: 'bg-amber-400/20 text-amber-200 border-amber-300/50' },
 };
 
-export const LANE_LABELS = {
-  vi: {
-    TOP: 'Đường Trên (Top)',
-    JUNGLE: 'Đi Rừng (Jungle)',
-    MIDDLE: 'Đường Giữa (Mid)',
-    BOTTOM: 'Xạ Thủ (ADC)',
-    UTILITY: 'Hỗ Trợ (Support)',
-  },
-  en: {
-    TOP: 'Top Lane',
-    JUNGLE: 'Jungle',
-    MIDDLE: 'Mid Lane',
-    BOTTOM: 'Bot (ADC)',
-    UTILITY: 'Support',
-  },
-};
-
 export const CLASS_LABELS = {
   vi: {
     Mage: 'Pháp Sư',
@@ -90,14 +79,12 @@ export const CLASS_LABELS = {
     Tank: 'Tank',
     Support: 'Support',
   },
-};
-
-export const DAY_LABELS = {
-  vi: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
-  en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-};
-
-export const DAY_FULL_LABELS = {
-  vi: ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'],
-  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  jp: {
+    Mage: 'メイジ',
+    Fighter: 'ファイター',
+    Marksman: 'マークスマン',
+    Assassin: 'アサシン',
+    Tank: 'タンク',
+    Support: 'サポート',
+  },
 };

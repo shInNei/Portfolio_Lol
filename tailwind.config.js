@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Playfair Display"', '"Be Vietnam Pro"', 'Georgia', 'serif'],
-        sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+        display: ['"Be Vietnam Pro"', '"Noto Sans JP"', 'system-ui', 'sans-serif'],
+        sans: ['"Be Vietnam Pro"', '"Noto Sans JP"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {

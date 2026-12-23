@@ -8,7 +8,7 @@ import { TIER_STYLES, formatNumber, getRankMiniCrestUrl } from '../utils/formatt
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function AramGodChapter({ data }) {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const [showAllAram, setShowAllAram] = useState(false);
 
   const challenges = data.challenges;
@@ -20,6 +20,13 @@ export default function AramGodChapter({ data }) {
   const aramList = aramGod.challenges || [];
   const visibleAram = showAllAram ? aramList : aramList.slice(0, 6);
   const totalPts = challenges.totalPoints;
+
+  const getChallengeName = (ch) => {
+    if (!ch) return '';
+    if (lang === 'vi') return ch.nameVi || ch.nameEn;
+    if (lang === 'jp') return ch.nameJa || ch.nameEn;
+    return ch.nameEn;
+  };
 
   return (
     <section
@@ -33,7 +40,7 @@ export default function AramGodChapter({ data }) {
       />
 
       <div className="relative z-10 max-w-6xl mx-auto w-full">
-        {/* Minimal Header */}
+        {/* Crisp Display Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -42,10 +49,18 @@ export default function AramGodChapter({ data }) {
           className="text-center mb-12"
         >
           <p className="text-xs font-mono tracking-[0.3em] uppercase text-sky-300 mb-3">
-            {lang === 'vi' ? 'CHƯƠNG III • ALL-TIME ARAM' : 'CHAPTER III • ALL-TIME ARAM'}
+            {t({
+              vi: 'CHƯƠNG III • ALL-TIME ARAM',
+              en: 'CHAPTER III • ALL-TIME ARAM',
+              jp: '第3章 • ALL-TIME ARAM',
+            })}
           </p>
-          <h2 className="font-display text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white via-sky-100 to-sky-400">
-            {lang === 'vi' ? 'Thách Đấu ARAM' : 'ARAM Challenger'}
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-sky-100 to-sky-400">
+            {t({
+              vi: 'Thách Đấu ARAM',
+              en: 'ARAM Challenger',
+              jp: 'ARAM チャレンジャー',
+            })}
           </h2>
         </motion.div>
 
@@ -65,11 +80,11 @@ export default function AramGodChapter({ data }) {
                   alt="Challenger"
                   className="w-4 h-4 object-contain drop-shadow-[0_0_6px_rgba(251,191,36,0.6)]"
                 />
-                <span>{lang === 'vi' ? 'CHIẾN THẦN ARAM' : 'ARAM GOD'}</span>
+                <span>{t({ vi: 'CHIẾN THẦN ARAM', en: 'ARAM GOD', jp: 'ARAMの神' })}</span>
               </div>
 
               <h3 className="font-display text-3xl font-black text-white">
-                {authority ? (lang === 'vi' ? authority.nameVi : authority.nameEn) : 'ARAM Authority'}
+                {authority ? getChallengeName(authority) : 'ARAM Authority'}
               </h3>
 
               {authority && (
@@ -118,7 +133,7 @@ export default function AramGodChapter({ data }) {
                   <AnimatedCounter value={totalPts?.current || 0} />
                 </div>
                 <div className="mt-1 text-[10px] font-mono uppercase tracking-wider text-sky-200/80">
-                  {lang === 'vi' ? 'Tổng Điểm' : 'Total Pts'}
+                  {t({ vi: 'Tổng Điểm', en: 'Total Pts', jp: '総ポイント' })}
                 </div>
               </div>
             </div>
@@ -129,6 +144,7 @@ export default function AramGodChapter({ data }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           {visibleAram.map((ch, idx) => {
             const style = TIER_STYLES[ch.level] || TIER_STYLES.GOLD;
+            const title = getChallengeName(ch);
             return (
               <motion.div
                 key={ch.id}
@@ -151,8 +167,8 @@ export default function AramGodChapter({ data }) {
                 </div>
 
                 <div className="flex items-baseline justify-between gap-3">
-                  <h4 className="font-semibold text-sm text-hextech-bright truncate" title={lang === 'vi' ? ch.nameVi : ch.nameEn}>
-                    {lang === 'vi' ? ch.nameVi : ch.nameEn}
+                  <h4 className="font-semibold text-sm text-hextech-bright truncate" title={title}>
+                    {title}
                   </h4>
                   <span className={`font-display text-2xl font-black shrink-0 ${style.text}`}>
                     {formatNumber(ch.value, lang)}
@@ -173,15 +189,17 @@ export default function AramGodChapter({ data }) {
               {showAllAram ? (
                 <>
                   <ChevronUp className="w-4 h-4" />
-                  <span>{lang === 'vi' ? 'Thu gọn' : 'Show less'}</span>
+                  <span>{t({ vi: 'Thu gọn', en: 'Show less', jp: '閉じる' })}</span>
                 </>
               ) : (
                 <>
                   <ChevronDown className="w-4 h-4" />
                   <span>
-                    {lang === 'vi'
-                      ? `Xem đủ ${aramList.length} chỉ số ARAM`
-                      : `View all ${aramList.length} ARAM stats`}
+                    {t({
+                      vi: `Xem đủ ${aramList.length} chỉ số ARAM`,
+                      en: `View all ${aramList.length} ARAM stats`,
+                      jp: `全${aramList.length}件のARAM記録を見る`,
+                    })}
                   </span>
                 </>
               )}
@@ -189,7 +207,12 @@ export default function AramGodChapter({ data }) {
           </div>
         )}
 
-        <NextChapterButton targetId="squad" labelVi="Hội Chiến Hữu" labelEn="The Squad" />
+        <NextChapterButton
+          targetId="squad"
+          labelVi="Hội Chiến Hữu"
+          labelEn="The Squad"
+          labelJp="戦友たち"
+        />
       </div>
     </section>
   );

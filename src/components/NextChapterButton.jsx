@@ -3,11 +3,13 @@ import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export default function NextChapterButton({ targetId, labelVi, labelEn }) {
+export default function NextChapterButton({ targetId, labelVi, labelEn, labelJp }) {
   const { lang } = useLanguage();
   const label =
     lang === 'vi'
       ? labelVi || 'Trang tiếp theo'
+      : lang === 'jp'
+      ? labelJp || labelEn || '次の章へ'
       : labelEn || 'Next Chapter';
 
   return (

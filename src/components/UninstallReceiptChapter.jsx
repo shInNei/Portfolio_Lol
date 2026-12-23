@@ -7,7 +7,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import ChapterBackdrop from './ChapterBackdrop';
 
 export default function UninstallReceiptChapter({ data }) {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const [stamped, setStamped] = useState(false);
   const { profile, careerMeta, iconicSkins } = data;
   const bgSkin = iconicSkins?.Yasuo || iconicSkins?.Viktor;
@@ -30,7 +30,11 @@ export default function UninstallReceiptChapter({ data }) {
           transition={{ duration: 0.6 }}
           className="text-xs font-mono tracking-[0.3em] uppercase text-hextech-gold mb-4"
         >
-          {lang === 'vi' ? 'CHƯƠNG CUỐI • LỜI KẾT' : 'FINAL CHAPTER • FAREWELL'}
+          {t({
+            vi: 'CHƯƠNG CUỐI • LỜI KẾT',
+            en: 'FINAL CHAPTER • FAREWELL',
+            jp: '最終章 • おわりに',
+          })}
         </motion.p>
 
         {/* Minimal Emotional Farewell Card with Interactive RETIRED Stamp */}
@@ -41,7 +45,6 @@ export default function UninstallReceiptChapter({ data }) {
           transition={{ duration: 0.7 }}
           className="relative w-full rounded-3xl bg-rift-950/80 backdrop-blur-md hex-border px-8 py-12 sm:px-14 sm:py-16 overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]"
         >
-          {/* Animated RETIRED Stamp */}
           <AnimatePresence>
             {stamped && (
               <motion.div
@@ -60,7 +63,6 @@ export default function UninstallReceiptChapter({ data }) {
             )}
           </AnimatePresence>
 
-          {/* Mini Profile Crest */}
           <div className="flex flex-col items-center mb-7">
             <img
               src={profile.profileIconUrl}
@@ -72,18 +74,17 @@ export default function UninstallReceiptChapter({ data }) {
             </div>
           </div>
 
-          {/* Main Farewell Message */}
-          <h2 className="font-display text-3xl sm:text-5xl font-bold text-hextech-bright leading-tight">
-            {personalNotes.farewellHeadline[lang]}
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-hextech-bright leading-tight">
+            {t(personalNotes.farewellHeadline)}
           </h2>
           <p className="mt-5 text-base sm:text-xl text-hextech-gold/90 font-medium">
-            {personalNotes.farewellSub[lang]}
+            {t(personalNotes.farewellSub)}
           </p>
 
-          {/* Subtle 3-pill summary */}
           <div className="mt-9 pt-7 border-t border-white/10 flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-slate-300">
             <span className="px-3.5 py-1.5 rounded-full bg-rift-900/80 border border-white/10">
-              {formatNumber(personalNotes.timePlayed.hours, lang)} {lang === 'vi' ? 'giờ' : 'hrs'}
+              {formatNumber(personalNotes.timePlayed.hours, lang)}{' '}
+              {t({ vi: 'giờ', en: 'hrs', jp: '時間' })}
             </span>
             <span className="px-3.5 py-1.5 rounded-full bg-rift-900/80 border border-white/10">
               LV. {profile.summonerLevel}
@@ -94,7 +95,6 @@ export default function UninstallReceiptChapter({ data }) {
           </div>
         </motion.div>
 
-        {/* Action buttons (Stamp RETIRED + Back to Top only) */}
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <button
             onClick={() => setStamped((prev) => !prev)}
@@ -107,12 +107,24 @@ export default function UninstallReceiptChapter({ data }) {
             {stamped ? (
               <>
                 <CheckCircle2 className="w-4 h-4" />
-                <span>{lang === 'vi' ? 'Đã Đóng Dấu Giải Nghệ!' : 'Officially Retired!'}</span>
+                <span>
+                  {t({
+                    vi: 'Đã Đóng Dấu Giải Nghệ!',
+                    en: 'Officially Retired!',
+                    jp: '引退スタンプ押印済み！',
+                  })}
+                </span>
               </>
             ) : (
               <>
                 <Stamp className="w-4 h-4" />
-                <span>{lang === 'vi' ? 'Đóng Dấu Giải Nghệ' : 'Stamp Retired'}</span>
+                <span>
+                  {t({
+                    vi: 'Đóng Dấu Giải Nghệ',
+                    en: 'Stamp Retired',
+                    jp: '引退スタンプを押す',
+                  })}
+                </span>
               </>
             )}
           </button>
@@ -122,7 +134,7 @@ export default function UninstallReceiptChapter({ data }) {
             className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-rift-900/90 border border-white/15 text-slate-300 text-sm hover:text-hextech-bright hover:border-white/30 transition-colors"
           >
             <ArrowUp className="w-4 h-4" />
-            <span>{lang === 'vi' ? 'Xem lại từ đầu' : 'Back to top'}</span>
+            <span>{t({ vi: 'Xem lại từ đầu', en: 'Back to top', jp: '最初から見る' })}</span>
           </a>
         </div>
       </div>

@@ -8,7 +8,7 @@ import ChapterBackdrop from './ChapterBackdrop';
 import NextChapterButton from './NextChapterButton';
 
 export default function HeroChapter({ data }) {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const { profile, careerMeta, mastery, iconicSkins } = data;
   const topChamp = mastery.topChampions[0];
   const heroSkin = iconicSkins?.[topChamp.id];
@@ -34,7 +34,7 @@ export default function HeroChapter({ data }) {
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>
-            {lang === 'vi' ? 'HỒ SƠ GIẢI NGHỆ' : 'RETIREMENT ARCHIVE'} • {careerMeta.server} • {careerMeta.startYear} – {careerMeta.retireYear}
+            {t({ vi: 'HỒ SƠ GIẢI NGHỆ', en: 'RETIREMENT ARCHIVE', jp: '引退アーカイブ' })} • {careerMeta.server} • {careerMeta.startYear} – {careerMeta.retireYear}
           </span>
         </motion.div>
 
@@ -76,7 +76,7 @@ export default function HeroChapter({ data }) {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="mt-5 text-lg sm:text-2xl font-medium text-hextech-gold tracking-wide"
         >
-          {personalNotes.careerTitle[lang]}
+          {t(personalNotes.careerTitle)}
         </motion.p>
 
         {/* Quick Career Pills */}
@@ -89,17 +89,13 @@ export default function HeroChapter({ data }) {
           <div className="px-4 py-2 rounded-xl bg-rift-900/80 border border-hextech-gold/30 backdrop-blur-md text-xs sm:text-sm inline-flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-hextech-gold" />
             <span className="font-bold text-hextech-bright">
-              {formatNumber(hours, lang)} {lang === 'vi' ? 'giờ chơi' : 'hours'}
+              {formatNumber(hours, lang)} {t({ vi: 'giờ chơi', en: 'hours', jp: '時間' })}
             </span>
           </div>
           <div className="px-4 py-2 rounded-xl bg-purple-950/75 border border-purple-400/40 backdrop-blur-md text-xs sm:text-sm inline-flex items-center gap-2">
-            <img
-              src={getRankMiniCrestUrl('MASTER')}
-              alt="Master"
-              className="w-4 h-4 object-contain"
-            />
+            <img src={getRankMiniCrestUrl('MASTER')} alt="Master" className="w-4 h-4 object-contain" />
             <span className="font-bold text-purple-200">
-              {lang === 'vi' ? 'Cao Thủ Flex' : 'Master Flex'}
+              {t({ vi: 'Cao Thủ Flex', en: 'Master Flex', jp: 'フレックス マスター' })}
             </span>
           </div>
           <div className="px-4 py-2 rounded-xl bg-sky-950/80 border border-sky-400/40 backdrop-blur-md text-xs sm:text-sm inline-flex items-center gap-2">
@@ -109,7 +105,7 @@ export default function HeroChapter({ data }) {
               className="w-4 h-4 object-contain drop-shadow-[0_0_6px_rgba(251,191,36,0.55)]"
             />
             <span className="font-bold text-sky-200">
-              {lang === 'vi' ? 'Thách Đấu ARAM' : 'ARAM Challenger'}
+              {t({ vi: 'Thách Đấu ARAM', en: 'ARAM Challenger', jp: 'ARAM チャレンジャー' })}
             </span>
           </div>
           <div className="px-4 py-2 rounded-xl bg-rift-900/80 border border-emerald-400/25 backdrop-blur-md text-xs sm:text-sm inline-flex items-center gap-1.5">
@@ -118,11 +114,11 @@ export default function HeroChapter({ data }) {
           </div>
         </motion.div>
 
-        {/* Scroll Prompt */}
         <NextChapterButton
           targetId="numbers"
           labelVi="Cuộn để xem hồi ức"
           labelEn="Scroll to relive"
+          labelJp="スクロールして振り返る"
         />
       </div>
     </section>

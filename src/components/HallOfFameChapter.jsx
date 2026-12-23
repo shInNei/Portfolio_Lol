@@ -8,13 +8,13 @@ import ChapterBackdrop from './ChapterBackdrop';
 import NextChapterButton from './NextChapterButton';
 
 export default function HallOfFameChapter({ data }) {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const { mastery } = data;
   const topChamps = mastery.topChampions;
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [useIconicSkin, setUseIconicSkin] = useState(true);
   const activeChamp = topChamps[selectedIdx];
-  const activeTip = personalNotes.championTips?.[activeChamp.name]?.[lang];
+  const activeTip = t(personalNotes.championTips?.[activeChamp.name]);
 
   const activeSplash =
     useIconicSkin && activeChamp.iconicSkinSplash
@@ -27,24 +27,20 @@ export default function HallOfFameChapter({ data }) {
     'from-orange-300 via-amber-600 to-amber-900',
   ];
 
-  const champNote = personalNotes.championNotes[activeChamp.name]?.[lang];
+  const skinDisplay =
+    lang === 'vi'
+      ? activeChamp.iconicSkinNameVi || activeChamp.iconicSkinName
+      : activeChamp.iconicSkinName;
 
   return (
     <section
       id="hall-of-fame"
       className="relative min-h-screen flex flex-col justify-center px-6 py-28 overflow-hidden"
     >
-      {/* Unified dynamic full-bleed background splash */}
       <ChapterBackdrop
         imageUrl={activeSplash}
         imageKey={`${activeChamp.id}-${useIconicSkin}`}
-        skinLabel={
-          useIconicSkin
-            ? lang === 'vi'
-              ? activeChamp.iconicSkinNameVi || activeChamp.iconicSkinName
-              : activeChamp.iconicSkinName
-            : activeChamp.name
-        }
+        skinLabel={useIconicSkin ? skinDisplay : activeChamp.name}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto w-full">
@@ -57,10 +53,18 @@ export default function HallOfFameChapter({ data }) {
           className="text-center mb-12"
         >
           <p className="text-xs font-mono tracking-[0.3em] uppercase text-hextech-gold mb-3">
-            {lang === 'vi' ? 'CHƯƠNG II • ĐẠI SẢNH DANH VỌNG (ALL-TIME)' : 'CHAPTER II • ALL-TIME HALL OF FAME'}
+            {t({
+              vi: 'CHƯƠNG II • ĐẠI SẢNH DANH VỌNG (ALL-TIME)',
+              en: 'CHAPTER II • ALL-TIME HALL OF FAME',
+              jp: '第2章 • 殿堂入りチャンピオン',
+            })}
           </p>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold text-hextech-bright">
-            {lang === 'vi' ? 'Những Vị Tướng Làm Nên Tên Tuổi' : 'The Champions That Defined You'}
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-hextech-bright">
+            {t({
+              vi: 'Những Vị Tướng Làm Nên Tên Tuổi',
+              en: 'The Champions That Defined You',
+              jp: '歴史を彩った愛用チャンピオン',
+            })}
           </h2>
         </motion.div>
 
@@ -103,10 +107,8 @@ export default function HallOfFameChapter({ data }) {
                   className="px-3 py-1 rounded-full text-[11px] font-mono bg-rift-950/85 border border-white/15 text-hextech-bright hover:border-hextech-gold/60 transition-colors"
                 >
                   {useIconicSkin
-                    ? `${lang === 'vi' ? activeChamp.iconicSkinNameVi || activeChamp.iconicSkinName : activeChamp.iconicSkinName}`
-                    : lang === 'vi'
-                    ? 'Đang xem: Mặc định'
-                    : 'Viewing: Classic'}
+                    ? skinDisplay
+                    : t({ vi: 'Đang xem: Mặc định', en: 'Viewing: Classic', jp: '表示中: クラシック' })}
                 </button>
               )}
             </div>
@@ -116,7 +118,7 @@ export default function HallOfFameChapter({ data }) {
             <div className="flex items-center gap-3 mb-2">
               <Crown className="w-5 h-5 text-hextech-gold" />
               <span className="text-xs font-mono uppercase tracking-widest text-slate-400">
-                {activeChamp.tags.map((t) => CLASS_LABELS[lang][t] || t).join(' • ')}
+                {activeChamp.tags.map((tag) => CLASS_LABELS[lang]?.[tag] || tag).join(' • ')}
               </span>
             </div>
 
@@ -130,18 +132,12 @@ export default function HallOfFameChapter({ data }) {
                 {formatNumber(activeChamp.points, lang)}
               </span>
               <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                {lang === 'vi' ? 'Điểm thông thạo' : 'Mastery Points'}
+                {t({ vi: 'Điểm thông thạo', en: 'Mastery Points', jp: 'マスタリーPt' })}
               </span>
             </div>
 
-            {champNote && (
-              <p className="mt-5 text-sm text-slate-200/90 bg-rift-950/60 border-l-2 border-hextech-gold pl-4 py-2.5 rounded-r-lg leading-relaxed">
-                “{champNote}”
-              </p>
-            )}
-
             <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
-              <span>{lang === 'vi' ? 'Lần cuối ra trận' : 'Last played'}</span>
+              <span>{t({ vi: 'Lần cuối ra trận', en: 'Last played', jp: '最終プレイ日' })}</span>
               <span className="text-hextech-bright">{formatShortDateVN(activeChamp.lastPlayTime, lang)}</span>
             </div>
           </div>
@@ -181,15 +177,17 @@ export default function HallOfFameChapter({ data }) {
           })}
         </div>
 
-        {/* Bottom row: Playstyle DNA + Forgotten Champion */}
+        {/* Bottom row: Playstyle DNA + Dynamic Champion Pro Tip */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-8 rounded-2xl bg-rift-900/75 border border-white/10 p-6 backdrop-blur-sm">
             <div className="flex items-center gap-2 mb-4">
               <Sparkles className="w-4 h-4 text-hextech-cyan" />
               <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-hextech-cyan">
-                {lang === 'vi'
-                  ? `DNA Lối Chơi (Theo Điểm Thông Thạo Toàn Bộ ${mastery.totalChampionsPlayed} Tướng)`
-                  : `Playstyle DNA (Across All ${mastery.totalChampionsPlayed} Champions)`}
+                {t({
+                  vi: `DNA Lối Chơi (Toàn Bộ ${mastery.totalChampionsPlayed} Tướng)`,
+                  en: `Playstyle DNA (Across All ${mastery.totalChampionsPlayed} Champions)`,
+                  jp: `プレイスタイルDNA（全${mastery.totalChampionsPlayed}体）`,
+                })}
               </h4>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -197,7 +195,7 @@ export default function HallOfFameChapter({ data }) {
                 <div key={cls.name}>
                   <div className="flex items-center justify-between text-xs mb-1.5">
                     <span className="text-hextech-bright font-medium">
-                      {CLASS_LABELS[lang][cls.name] || cls.name}
+                      {CLASS_LABELS[lang]?.[cls.name] || cls.name}
                     </span>
                     <span className="font-mono text-hextech-gold">{cls.percent}%</span>
                   </div>
@@ -225,20 +223,27 @@ export default function HallOfFameChapter({ data }) {
               <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-hextech-gold">
                 <Lightbulb className="w-3.5 h-3.5 shrink-0" />
                 <span>
-                  {lang === 'vi' ? `Mẹo Chơi ${activeChamp.name}` : `${activeChamp.name} Pro Tip`}
+                  {t({
+                    vi: `Mẹo Chơi ${activeChamp.name}`,
+                    en: `${activeChamp.name} Pro Tip`,
+                    jp: `${activeChamp.name} のコツ`,
+                  })}
                 </span>
               </div>
               <p className="text-xs text-slate-200/90 mt-1.5 leading-relaxed">
                 {activeTip ||
-                  (lang === 'vi'
-                    ? `Mastery Lv.${activeChamp.level} — ${formatNumber(activeChamp.points, lang)} điểm thông thạo.`
-                    : `Mastery Lv.${activeChamp.level} — ${formatNumber(activeChamp.points, lang)} mastery points.`)}
+                  `Mastery Lv.${activeChamp.level} — ${formatNumber(activeChamp.points, lang)} pts`}
               </p>
             </div>
           </div>
         </div>
 
-        <NextChapterButton targetId="aram-god" labelVi="Chiến Thần ARAM" labelEn="ARAM God" />
+        <NextChapterButton
+          targetId="aram-god"
+          labelVi="Chiến Thần ARAM"
+          labelEn="ARAM God"
+          labelJp="ARAMの神"
+        />
       </div>
     </section>
   );

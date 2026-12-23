@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
+import { formatNumber } from '../utils/formatters';
 
 export default function AnimatedCounter({ value, duration = 1500, suffix = '', prefix = '', decimals = 0 }) {
   const ref = useRef(null);
@@ -32,7 +33,7 @@ export default function AnimatedCounter({ value, duration = 1500, suffix = '', p
   const formatted =
     decimals > 0
       ? display.toFixed(decimals)
-      : new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US').format(Math.round(display));
+      : formatNumber(Math.round(display), lang);
 
   return (
     <span ref={ref}>
