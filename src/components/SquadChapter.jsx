@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, ChevronUp, Flame } from 'lucide-react';
+import { Flame, HeartHandshake } from 'lucide-react';
 import { personalNotes } from '../data/personal-notes';
 import { formatNumber } from '../utils/formatters';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -9,10 +9,7 @@ import NextChapterButton from './NextChapterButton';
 
 export default function SquadChapter({ data }) {
   const { lang } = useLanguage();
-  const [showAll, setShowAll] = useState(false);
-
-  const duos = personalNotes.squadAllTime || [];
-  const visibleDuos = showAll ? duos : duos.slice(0, 6);
+  const visibleDuos = (personalNotes.squadAllTime || []).slice(0, 6);
   const bgSkin = data.iconicSkins?.Thresh || data.iconicSkins?.Ahri;
 
   return (
@@ -42,7 +39,7 @@ export default function SquadChapter({ data }) {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {visibleDuos.map((mate, idx) => {
             const isCore = idx < 3;
             return (
@@ -51,7 +48,7 @@ export default function SquadChapter({ data }) {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: (idx % 6) * 0.05 }}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
                 className={`relative rounded-2xl p-5 overflow-hidden backdrop-blur-md transition-all duration-300 flex flex-col justify-between ${
                   isCore
                     ? 'bg-gradient-to-br from-rift-800/80 via-rift-950/85 to-rift-950/90 hex-border hover:border-hextech-gold/60'
@@ -123,30 +120,23 @@ export default function SquadChapter({ data }) {
           })}
         </div>
 
-        {duos.length > 6 && (
-          <div className="text-center">
-            <button
-              onClick={() => setShowAll((v) => !v)}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-rift-950/80 border border-hextech-gold/35 text-xs font-mono text-hextech-gold hover:bg-hextech-gold/10 transition-colors"
-            >
-              {showAll ? (
-                <>
-                  <ChevronUp className="w-4 h-4" />
-                  <span>{lang === 'vi' ? 'Thu gọn' : 'Show less'}</span>
-                </>
-              ) : (
-                <>
-                  <ChevronDown className="w-4 h-4" />
-                  <span>
-                    {lang === 'vi'
-                      ? `Xem đủ ${duos.length} đồng đội`
-                      : `View all ${duos.length} teammates`}
-                  </span>
-                </>
-              )}
-            </button>
+        {/* Clean Thank-You Note */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-9 text-center"
+        >
+          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-rift-950/80 border border-hextech-gold/30 text-xs sm:text-sm text-hextech-bright/90 backdrop-blur-md">
+            <HeartHandshake className="w-4 h-4 text-hextech-gold shrink-0" />
+            <span>
+              {lang === 'vi'
+                ? 'Cảm ơn cả hội vì hàng nghìn trận đấu và những buổi tối không bao giờ quên.'
+                : 'Thank you to the squad for thousands of games and unforgettable nights.'}
+            </span>
           </div>
-        )}
+        </motion.div>
 
         <NextChapterButton targetId="esports" labelVi="LoL Esports" labelEn="LoL Esports" />
       </div>

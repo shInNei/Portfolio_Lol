@@ -159,5 +159,55 @@ export const personalNotes = {
       radial: 'radial-gradient(ellipse_at_top,rgba(226,232,240,0.2),transparent_60%)',
     },
   },
+  championTips: {
+    Ezreal: {
+      vi: 'Xen đánh thường giữa mỗi Q để giữ 5 stack Nội Tại; dùng R + Flash đổi góc bắn bất ngờ khi giao tranh.',
+      en: 'Weave autos between every Q to keep 5 passive stacks; use R + Flash to reposition mid-cast.',
+    },
+    Renekton: {
+      vi: 'Hủy hoạt ảnh W cường hóa bằng R hoặc Tiamat để dồn sát thương tức thì; giữ W nộ để phá giáp ảo.',
+      en: 'Cancel empowered W animation with R or Tiamat for instant burst, and save Fury W to shatter shields.',
+    },
+    Jayce: {
+      vi: 'Luôn bắn Q trước rồi đặt E sát người (Q → E) để đối thủ gần như không kịp né cầu sấm.',
+      en: 'Fire Q before dropping E right on yourself (Q → E) so enemies have almost zero time to dodge.',
+    },
+    Jax: {
+      vi: 'Dùng W ngắt đòn đánh thường để trao đổi nhanh; căn thời gian kích hoạt lại E ngay lúc Q nhảy vào mục tiêu.',
+      en: 'Use W as an instant auto-reset for quick trades, and time E reactivation right as you Q in.',
+    },
+    Jhin: {
+      vi: 'Bật Q nảy qua 3 lính sắp chết vào tướng địch để cấu rỉa cực đau; giữ viên đạn thứ 4 để gây áp lực kết liễu.',
+      en: 'Bounce Q through 3 dying minions onto enemies for huge poke; hold your 4th shot for execute pressure.',
+    },
+    Aatrox: {
+      vi: 'Kết hợp E trong lúc vung Q để căn rìa ngọt chuẩn xác, và tạo đột biến tuyến sau bằng Q3 + Flash.',
+      en: 'Use E mid-swing to guarantee Q sweetspots, and catch backline carries off-guard with Q3 + Flash.',
+    },
+    "Kai'Sa": {
+      vi: 'Cô lập mục tiêu để toàn bộ tên lửa Q dồn lên 1 người; dùng W + Flash giấu hướng bắn kích nổ Điện Tích.',
+      en: 'Isolate targets so every Q missile hits one champ; hide Plasma burst angles with W + Flash.',
+    },
+    'Lee Sin': {
+      vi: 'R + Flash nhanh và khó phản ứng hơn hẳn Flash + R — luôn ấn R trước rồi mới Tốc Biến chỉnh góc đá.',
+      en: 'R + Flash gives enemies far less reaction time than Flash + R — always buffer kick before flashing.',
+    },
+    Lucian: {
+      vi: 'Bắn đủ 2 viên Nội Tại sau mỗi kỹ năng (E → AA → Q → AA → W → AA) để hồi chiêu E liên tục.',
+      en: 'Always weave passive double-shots between spells (E → AA → Q → AA → W → AA) to reset E nonstop.',
+    },
+    Thresh: {
+      vi: 'Hướng mặt một bên nhưng kéo Q sang hướng khác để đánh lừa; ném W lồng đèn trước rồi Q2 kéo đồng đội bay theo.',
+      en: 'Face one way and hook another to disguise Q; drop W lantern early so your ally rides in on Q2.',
+    },
+    Yasuo: {
+      vi: 'Luyện combo E + Q3 + Flash (Beyblade) và E + Q + R (Airblade) để thêm sát thương Q và giữ sẵn 1 cộng dồn lốc.',
+      en: 'Use E + Q3 + Flash (Beyblade) and E + Q + R (Airblade) for guaranteed knockups and extra Q burst.',
+    },
+    Viktor: {
+      vi: 'Luôn nâng cấp E Tia Chết Chóc đầu tiên để dọn lính 1 chiêu; đặt W Trường Trọng Lực chặn góc lao vào.',
+      en: 'Always evolve E first for 1-spell waveclear, and drop W defensively on divers or tight choke points.',
+    },
+  },
   championNotes: {},
 };

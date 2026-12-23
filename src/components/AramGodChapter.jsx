@@ -74,10 +74,6 @@ export default function AramGodChapter({ data }) {
 
               {authority && (
                 <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-purple-500/20 border border-purple-400/45 text-purple-200 font-mono text-xs font-bold">
-                    <img src={getRankMiniCrestUrl(authority.level)} alt={authority.level} className="w-3.5 h-3.5" />
-                    {authority.level}
-                  </span>
                   <span className="px-3 py-1 rounded-xl bg-rift-950/75 border border-sky-400/30 text-sky-300 font-mono text-xs font-bold">
                     TOP {authority.percentile}%
                   </span>
