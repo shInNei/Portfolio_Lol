@@ -86,7 +86,7 @@ export default function ChapterNav() {
   };
 
   const renderVolumeIcon = (cls = 'w-4 h-4') => {
-    if (!isPlaying || isMuted || volume === 0) return <VolumeX className={cls} />;
+    if (isMuted || volume === 0) return <VolumeX className={cls} />;
     if (volume < 0.5) return <Volume1 className={cls} />;
     return <Volume2 className={cls} />;
   };
@@ -100,35 +100,33 @@ export default function ChapterNav() {
       />
 
       {/* Right-top Controls: Background Music (Hover = track link, Click = vertical volume slider) + VI / EN / JP */}
-      <div className="fixed top-5 right-5 z-50 print:hidden flex items-start gap-2.5">
-        {/* Background Music Widget */}
+      <div className="fixed top-5 right-5 z-50 print:hidden flex items-center gap-2.5">
+        {/* Background Music Widget — fixed 36x36 anchor so tooltip & vertical dropdown stay perfectly aligned */}
         <div
           ref={audioControlRef}
           onMouseEnter={() => setHoverAudio(true)}
           onMouseLeave={() => setHoverAudio(false)}
-          className="relative flex flex-col items-center"
+          className="relative w-9 h-9 flex items-center justify-center"
         >
-          {/* Hover Tooltip to the left: clickable track link */}
+          {/* Hover Tooltip to the left: dead-center aligned with the 36px speaker button */}
           <AnimatePresence>
             {hoverAudio && (
-              <motion.div
-                initial={{ opacity: 0, x: 8 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 6 }}
-                transition={{ duration: 0.16 }}
-                className="absolute right-full top-1/2 -translate-y-1/2 pr-2.5 z-50"
-              >
-                <a
+              <div className="absolute right-full top-0 h-9 flex items-center pr-2.5 z-50">
+                <motion.a
                   href={trackUrl}
                   target="_blank"
                   rel="noreferrer"
+                  initial={{ opacity: 0, x: 8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 6 }}
+                  transition={{ duration: 0.16 }}
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-rift-950/95 border border-hextech-gold/45 hover:border-hextech-cyan text-[11px] font-mono text-hextech-bright hover:text-hextech-cyan backdrop-blur-md shadow-[0_8px_28px_rgba(0,0,0,0.65)] whitespace-nowrap transition-colors"
                 >
                   <Music className="w-3.5 h-3.5 text-hextech-gold shrink-0" />
                   <span>{trackTitle}</span>
                   <ExternalLink className="w-3 h-3 opacity-75 shrink-0" />
-                </a>
-              </motion.div>
+                </motion.a>
+              </div>
             )}
           </AnimatePresence>
 
@@ -153,71 +151,73 @@ export default function ChapterNav() {
             {renderVolumeIcon('w-4 h-4')}
           </button>
 
-          {/* Vertical Volume Slider Panel dropping straight down on click */}
+          {/* Vertical Volume Slider Panel dropping straight down (out of flex flow so button & tooltip never shift!) */}
           <AnimatePresence>
             {volumeOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: -8, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.94 }}
-                transition={{ duration: 0.16 }}
-                className="mt-2.5 w-11 py-3 px-1.5 rounded-2xl bg-rift-950/95 border border-hextech-gold/40 backdrop-blur-xl shadow-[0_16px_40px_rgba(0,0,0,0.75)] flex flex-col items-center gap-2.5"
-              >
-                {/* Play / Pause BGM */}
-                <button
-                  type="button"
-                  onClick={togglePlay}
-                  title={isPlaying ? 'Pause BGM' : 'Play BGM'}
-                  className="w-7 h-7 rounded-full bg-hextech-gold/15 hover:bg-hextech-gold hover:text-rift-950 text-hextech-gold flex items-center justify-center transition-colors"
+              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50">
+                <motion.div
+                  initial={{ opacity: 0, y: -8, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -8, scale: 0.94 }}
+                  transition={{ duration: 0.16 }}
+                  className="w-11 py-3 px-1.5 rounded-2xl bg-rift-950/95 border border-hextech-gold/40 backdrop-blur-xl shadow-[0_16px_40px_rgba(0,0,0,0.75)] flex flex-col items-center gap-2.5"
                 >
-                  {isPlaying ? (
-                    <Pause className="w-3.5 h-3.5 fill-current" />
-                  ) : (
-                    <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                  )}
-                </button>
+                  {/* Play / Pause BGM */}
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    title={isPlaying ? 'Pause BGM' : 'Play BGM'}
+                    className="w-7 h-7 rounded-full bg-hextech-gold/15 hover:bg-hextech-gold hover:text-rift-950 text-hextech-gold flex items-center justify-center transition-colors"
+                  >
+                    {isPlaying ? (
+                      <Pause className="w-3.5 h-3.5 fill-current" />
+                    ) : (
+                      <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                    )}
+                  </button>
 
-                {/* Vertical Volume Track (bottom = 0%, top = 100%) */}
-                <div className="relative h-28 w-7 flex items-center justify-center">
-                  <div className="relative w-1.5 h-full rounded-full bg-white/15 overflow-hidden">
+                  {/* Vertical Volume Track (bottom = 0%, top = 100%) */}
+                  <div className="relative h-28 w-7 flex items-center justify-center">
+                    <div className="relative w-1.5 h-full rounded-full bg-white/15 overflow-hidden">
+                      <div
+                        className="absolute inset-x-0 bottom-0 rounded-full bg-gradient-to-t from-hextech-cyan via-hextech-gold to-amber-200 transition-[height] duration-75"
+                        style={{ height: `${volPercent}%` }}
+                      />
+                    </div>
+                    {/* Thumb indicator */}
                     <div
-                      className="absolute inset-x-0 bottom-0 rounded-full bg-gradient-to-t from-hextech-cyan via-hextech-gold to-amber-200 transition-[height] duration-75"
-                      style={{ height: `${volPercent}%` }}
+                      className="pointer-events-none absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-hextech-gold border-2 border-rift-950 shadow-[0_0_10px_rgba(200,170,110,0.8)]"
+                      style={{ bottom: `calc(${volPercent}% - 7px)` }}
+                    />
+                    {/* Accessible vertical range input */}
+                    <input
+                      type="range"
+                      min={0}
+                      max={1}
+                      step={0.01}
+                      value={effectiveVol}
+                      onChange={(e) => setVolume(e.target.value)}
+                      aria-label="Background music volume"
+                      className="absolute w-28 h-7 -rotate-90 opacity-0 cursor-pointer"
                     />
                   </div>
-                  {/* Thumb indicator */}
-                  <div
-                    className="pointer-events-none absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-hextech-gold border-2 border-rift-950 shadow-[0_0_10px_rgba(200,170,110,0.8)]"
-                    style={{ bottom: `calc(${volPercent}% - 7px)` }}
-                  />
-                  {/* Accessible vertical range input */}
-                  <input
-                    type="range"
-                    min={0}
-                    max={1}
-                    step={0.01}
-                    value={effectiveVol}
-                    onChange={(e) => setVolume(e.target.value)}
-                    aria-label="Background music volume"
-                    className="absolute w-28 h-7 -rotate-90 opacity-0 cursor-pointer"
-                  />
-                </div>
 
-                {/* Percentage */}
-                <span className="text-[10px] font-mono font-bold text-slate-300 tabular-nums">
-                  {volPercent}%
-                </span>
+                  {/* Percentage */}
+                  <span className="text-[10px] font-mono font-bold text-slate-300 tabular-nums">
+                    {volPercent}%
+                  </span>
 
-                {/* Mute / Unmute */}
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  title={isMuted ? 'Unmute' : 'Mute'}
-                  className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-hextech-gold flex items-center justify-center transition-colors"
-                >
-                  {renderVolumeIcon('w-3.5 h-3.5')}
-                </button>
-              </motion.div>
+                  {/* Mute / Unmute */}
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    title={isMuted ? 'Unmute' : 'Mute'}
+                    className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-hextech-gold flex items-center justify-center transition-colors"
+                  >
+                    {renderVolumeIcon('w-3.5 h-3.5')}
+                  </button>
+                </motion.div>
+              </div>
             )}
           </AnimatePresence>
         </div>
