@@ -1,6 +1,6 @@
 # LoL Retirement Wrapped (`nvnhn#nvnhn` • 2016–2026)
 
-An interactive **Spotify Wrapped–style** retirement showcase celebrating a ~10-year League of Legends journey (`nvnhn#nvnhn`, VN2 server) — complete with Riot API career stats, native 16:9 highlight clips, a live animated Braum login screen finale with Freljord BGM, trilingual localization (**VI / EN / JP**), and **ThinhBot**, a grounded Gemini AI assistant.
+An interactive **Spotify Wrapped–style** retirement showcase celebrating a ~10-year League of Legends journey (`nvnhn#nvnhn`, VN2 server) — complete with Riot API career stats, native 16:9 highlight clips, a live animated Braum login screen finale, trilingual localization (**VI / EN / JP**), and **ThinhBot**, a grounded Gemini AI assistant.
 
 **Live Site:** https://portfolio-lol-one.vercel.app/
 
@@ -9,7 +9,7 @@ An interactive **Spotify Wrapped–style** retirement showcase celebrating a ~10
 ## Highlights & Features
 
 - **8 Interactive Chapters:** Prologue, Decade & Peak Rank (`Master`), All-Time Hall of Fame (Top 12 mains with dynamic iconic skin backdrops & Pro Tips), ARAM God (23 lifetime ARAM records), The Squad (Top 6 duo partners & Penta thieves), LoL Esports (**Invictus Gaming 2018–2019** 5-man Pro Roster + instant native MP4 highlights), The Final Highlight (Kalista ARAM Quadra Kill), and a Farewell Stamp card.
-- **Live Animated Finale & Ambient BGM:** Wallpaper Engine–style looping **Braum, the Heart of the Freljord** login screen background paired with an interactive top-right vertical volume controller that automatically pauses background music whenever a highlight clip plays.
+- **Live Animated Finale:** Wallpaper Engine–style looping **Braum, the Heart of the Freljord** login screen background on the final farewell chapter.
 - **ThinhBot (Grounded Gemini AI):** Serverless proxy (`api/thinhbot.js`) pinned to Vercel Singapore (`sin1`) with server-side archive grounding, prompt-injection filtering, Origin enforcement, and per-IP rate limiting — plus an instant client-side fallback.
 - **Static Riot API Snapshot:** All career data is snapshotted in `src/data/career-data.json` so the site loads instantly and never breaks when a Riot dev API key expires.
 - **Full Localization:** Seamless **Vietnamese / English / Japanese** switching (`VI | EN | JP`).

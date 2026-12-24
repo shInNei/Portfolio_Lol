@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Maximize2, Minimize2, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { useAudio } from '../context/AudioContext';
 
 function formatTime(sec) {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -13,7 +12,6 @@ function formatTime(sec) {
 
 export default function HighlightPlayer({ player, autoPlay }) {
   const { t } = useLanguage();
-  const { stopForVideo } = useAudio();
 
   const stageRef = useRef(null);
   const videoRef = useRef(null);
@@ -49,7 +47,6 @@ export default function HighlightPlayer({ player, autoPlay }) {
     vid.muted = isMutedRef.current;
 
     if (autoPlay) {
-      stopForVideo();
       const playPromise = vid.play();
       if (playPromise && typeof playPromise.then === 'function') {
         setIsPlaying(true);
@@ -70,7 +67,6 @@ export default function HighlightPlayer({ player, autoPlay }) {
     if (!vid) return;
 
     if (vid.paused || vid.ended) {
-      stopForVideo();
       if (vid.ended || isEnded) {
         vid.currentTime = 0;
         setCurrentTime(0);
@@ -155,7 +151,6 @@ export default function HighlightPlayer({ player, autoPlay }) {
           onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
           onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime || 0)}
           onPlay={() => {
-            stopForVideo();
             setIsPlaying(true);
             setIsEnded(false);
           }}
