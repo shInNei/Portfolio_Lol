@@ -123,15 +123,15 @@ function buildKnowledgeChunks(lang) {
       id: 'contact',
       keywords: [
         'lien lac', 'lien he', 'thong tin lien lac', 'thong tin lien he', 'thong tin ca nhan',
-        'contact', 'github', 'portfolio', 'shinnei', 'huy thinh', 'nguyen huu huy thinh',
+        'contact', 'email', 'gmail', 'github', 'portfolio', 'shinnei', 'huy thinh', 'nguyen huu huy thinh',
         'chu kenh', 'chu web', 'chu trang', 'chu so huu', 'tac gia', 'ai lam', 'owner', 'author',
-        'creator', 'developer', 'who made', 'social', 'ket noi', '連絡先', 'お問い合わせ', '作者',
+        'creator', 'developer', 'who made', 'social', 'ket noi', '連絡先', 'お問い合わせ', 'メール', '作者',
         '作成者', 'ポートフォリオ', 'ギットハブ', 'オーナー',
       ],
       answer: {
-        vi: `Chủ nhân của trang web & tài khoản ${profile.riotId} là Nguyễn Hữu Huy Thịnh! Bạn có thể xem thêm dự án và liên hệ qua:\n• Portfolio: https://shinnei.github.io/\n• GitHub: https://github.com/shInNei`,
-        en: `This site & ${profile.riotId} belong to Nguyen Huu Huy Thinh! You can check out his projects and get in touch here:\n• Portfolio: https://shinnei.github.io/\n• GitHub: https://github.com/shInNei`,
-        jp: `このサイトと ${profile.riotId} のオーナーは Nguyen Huu Huy Thinh です！プロジェクト一覧や連絡先はこちら：\n• Portfolio: https://shinnei.github.io/\n• GitHub: https://github.com/shInNei`,
+        vi: `Chủ nhân của trang web & tài khoản ${profile.riotId} là Nguyễn Hữu Huy Thịnh! Bạn có thể xem thêm dự án và liên hệ qua:\n• Portfolio: https://shinnei.github.io/\n• Email: dst15092004@gmail.com\n• GitHub: https://github.com/shInNei`,
+        en: `This site & ${profile.riotId} belong to Nguyen Huu Huy Thinh! You can check out his projects and get in touch here:\n• Portfolio: https://shinnei.github.io/\n• Email: dst15092004@gmail.com\n• GitHub: https://github.com/shInNei`,
+        jp: `このサイトと ${profile.riotId} のオーナーは Nguyen Huu Huy Thinh です！プロジェクト一覧や連絡先はこちら：\n• Portfolio: https://shinnei.github.io/\n• Email: dst15092004@gmail.com\n• GitHub: https://github.com/shInNei`,
       },
     },
     {

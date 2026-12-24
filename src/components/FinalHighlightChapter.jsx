@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Film, Maximize2, Minimize2, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useAudio } from '../context/AudioContext';
 import ChapterBackdrop from './ChapterBackdrop';
 import NextChapterButton from './NextChapterButton';
 
@@ -17,6 +18,7 @@ function formatTime(sec) {
 
 export default function FinalHighlightChapter({ data }) {
   const { t } = useLanguage();
+  const { stopForVideo } = useAudio();
   const backdropUrl = 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kalista_0.jpg';
 
   const stageRef = useRef(null);
@@ -40,6 +42,7 @@ export default function FinalHighlightChapter({ data }) {
     if (!vid) return;
 
     if (vid.paused || vid.ended) {
+      stopForVideo();
       if (vid.ended || isEnded) {
         vid.currentTime = 0;
         setCurrentTime(0);
@@ -166,6 +169,7 @@ export default function FinalHighlightChapter({ data }) {
               onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
               onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime || 0)}
               onPlay={() => {
+                stopForVideo();
                 setIsPlaying(true);
                 setIsEnded(false);
               }}

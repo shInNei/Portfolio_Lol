@@ -1,6 +1,7 @@
 import React from 'react';
 import careerData from './data/career-data.json';
 import { LanguageProvider } from './i18n/LanguageContext';
+import { AudioProvider } from './context/AudioContext';
 import ChapterNav from './components/ChapterNav';
 import HeroChapter from './components/HeroChapter';
 import CareerNumbersChapter from './components/CareerNumbersChapter';
@@ -14,17 +15,19 @@ import UninstallReceiptChapter from './components/UninstallReceiptChapter';
 export default function App() {
   return (
     <LanguageProvider>
-      <main className="relative bg-rift-950 text-hextech-bright selection:bg-hextech-gold/30">
-        <ChapterNav />
-        <HeroChapter data={careerData} />
-        <CareerNumbersChapter data={careerData} />
-        <HallOfFameChapter data={careerData} />
-        <AramGodChapter data={careerData} />
-        <SquadChapter data={careerData} />
-        <EsportsChapter />
-        <FinalHighlightChapter data={careerData} />
-        <UninstallReceiptChapter data={careerData} />
-      </main>
+      <AudioProvider>
+        <main className="relative bg-rift-950 text-hextech-bright selection:bg-hextech-gold/30">
+          <ChapterNav />
+          <HeroChapter data={careerData} />
+          <CareerNumbersChapter data={careerData} />
+          <HallOfFameChapter data={careerData} />
+          <AramGodChapter data={careerData} />
+          <SquadChapter data={careerData} />
+          <EsportsChapter />
+          <FinalHighlightChapter data={careerData} />
+          <UninstallReceiptChapter data={careerData} />
+        </main>
+      </AudioProvider>
     </LanguageProvider>
   );
 }

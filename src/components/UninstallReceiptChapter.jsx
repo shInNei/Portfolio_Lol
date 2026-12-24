@@ -4,23 +4,45 @@ import { ArrowUp, CheckCircle2, Stamp } from 'lucide-react';
 import { formatNumber, formatTier } from '../utils/formatters';
 import { personalNotes } from '../data/personal-notes';
 import { useLanguage } from '../i18n/LanguageContext';
-import ChapterBackdrop from './ChapterBackdrop';
+
+const BASE = import.meta.env.BASE_URL || './';
 
 export default function UninstallReceiptChapter({ data }) {
   const { lang, t } = useLanguage();
   const [stamped, setStamped] = useState(false);
-  const { profile, careerMeta, iconicSkins } = data;
-  const bgSkin = iconicSkins?.Yasuo || iconicSkins?.Viktor;
+  const { profile, careerMeta } = data;
 
   return (
     <section
       id="receipt"
       className="relative min-h-screen flex flex-col items-center justify-center px-6 py-24 overflow-hidden"
     >
-      <ChapterBackdrop
-        imageUrl={bgSkin?.splashUrl}
-        skinLabel={lang === 'vi' ? bgSkin?.skinNameVi || bgSkin?.skinName : bgSkin?.skinName}
-      />
+      {/* Live Animated Wallpaper Background — Braum, the Heart of the Freljord Login Screen */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-rift-950">
+        <video
+          src={`${BASE}backgrounds/braum-login.mp4`}
+          poster={`${BASE}backgrounds/braum-login.jpg`}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover object-center opacity-[0.44] scale-[1.03]"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at top, rgba(56,189,248,0.18), transparent 62%)',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-rift-950/88 via-rift-950/42 to-rift-950/92" />
+        <div className="absolute inset-0 bg-gradient-to-r from-rift-950/65 via-transparent to-rift-950/65" />
+
+        <div className="absolute bottom-5 left-5 hidden sm:flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.22em] text-sky-200/55">
+          <span className="w-1.5 h-1.5 rounded-full bg-sky-300/80 animate-pulse" />
+          <span>LIVE WALLPAPER • BRAUM, THE HEART OF THE FRELJORD</span>
+        </div>
+      </div>
 
       <div className="relative z-10 w-full max-w-2xl flex flex-col items-center text-center">
         <motion.p
@@ -43,7 +65,7 @@ export default function UninstallReceiptChapter({ data }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7 }}
-          className="relative w-full rounded-3xl bg-rift-950/80 backdrop-blur-md hex-border px-8 py-12 sm:px-14 sm:py-16 overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]"
+          className="relative w-full rounded-3xl bg-rift-950/75 backdrop-blur-md hex-border px-8 py-12 sm:px-14 sm:py-16 overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]"
         >
           <AnimatePresence>
             {stamped && (
