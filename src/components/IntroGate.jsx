@@ -98,7 +98,7 @@ export default function IntroGate({ open, data, onEnter }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65 }}
-            className="relative z-10 max-w-lg w-full flex flex-col items-center text-center"
+            className="relative z-10 max-w-3xl w-full flex flex-col items-center text-center"
           >
             {/* Glowing Avatar */}
             <div className="relative mb-7">
@@ -119,7 +119,7 @@ export default function IntroGate({ open, data, onEnter }) {
               {profile.riotId} • {careerMeta.startYear} – {careerMeta.retireYear}
             </p>
 
-            <h1 className="font-display text-3xl sm:text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-hextech-bright to-hextech-gold leading-tight">
+            <h1 className="font-display text-3xl sm:text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-hextech-bright to-hextech-gold leading-tight sm:whitespace-nowrap">
               {t({
                 vi: 'Hành Trình 10 Năm LMHT',
                 en: 'A Decade on the Rift',
@@ -129,7 +129,7 @@ export default function IntroGate({ open, data, onEnter }) {
 
             <p className="mt-3 text-xs sm:text-sm font-mono text-slate-300/80 inline-flex items-center gap-1.5">
               <Volume2 className="w-3.5 h-3.5 text-hextech-cyan shrink-0" />
-              <span>{trackTitle} • 35%</span>
+              <span>{trackTitle}</span>
             </p>
 
             {/* Primary CTA: Enter with Music (unlocks instant 35% BGM!) */}
