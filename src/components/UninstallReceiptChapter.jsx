@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp, CheckCircle2, Stamp } from 'lucide-react';
-import { formatNumber } from '../utils/formatters';
+import { formatNumber, formatTier } from '../utils/formatters';
 import { personalNotes } from '../data/personal-notes';
 import { useLanguage } from '../i18n/LanguageContext';
 import ChapterBackdrop from './ChapterBackdrop';
@@ -89,8 +89,8 @@ export default function UninstallReceiptChapter({ data }) {
             <span className="px-3.5 py-1.5 rounded-full bg-rift-900/80 border border-white/10">
               LV. {profile.summonerLevel}
             </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-rift-900/80 border border-hextech-gold/30 text-hextech-gold">
-              {personalNotes.peakRank.tier}
+            <span className="px-3.5 py-1.5 rounded-full bg-rift-900/80 border border-hextech-gold/30 text-hextech-gold uppercase">
+              {formatTier(personalNotes.peakRank.tier, lang)}
             </span>
           </div>
         </motion.div>

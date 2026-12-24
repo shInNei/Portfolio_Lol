@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Crown, Lightbulb, Sparkles } from 'lucide-react';
-import { CLASS_LABELS, formatNumber, formatShortDateVN } from '../utils/formatters';
+import { CHAMPION_L10N, CLASS_LABELS, formatNumber, formatShortDateVN } from '../utils/formatters';
 import { personalNotes } from '../data/personal-notes';
 import { useLanguage } from '../i18n/LanguageContext';
 import ChapterBackdrop from './ChapterBackdrop';
@@ -27,10 +27,19 @@ export default function HallOfFameChapter({ data }) {
     'from-orange-300 via-amber-600 to-amber-900',
   ];
 
+  const champL10n = CHAMPION_L10N[activeChamp.id];
   const skinDisplay =
     lang === 'vi'
       ? activeChamp.iconicSkinNameVi || activeChamp.iconicSkinName
-      : activeChamp.iconicSkinName;
+      : lang === 'jp'
+        ? champL10n?.skinJa || activeChamp.iconicSkinName
+        : activeChamp.iconicSkinName;
+  const titleDisplay =
+    lang === 'vi'
+      ? champL10n?.titleVi || activeChamp.title
+      : lang === 'jp'
+        ? champL10n?.titleJa || activeChamp.title
+        : activeChamp.title;
 
   return (
     <section
@@ -94,10 +103,18 @@ export default function HallOfFameChapter({ data }) {
                     podiumColors[selectedIdx] || 'from-hextech-cyan to-sky-400'
                   }`}
                 >
-                  #{selectedIdx + 1} ALL-TIME
+                  {t({
+                    vi: `#${selectedIdx + 1} TRỌN ĐỜI`,
+                    en: `#${selectedIdx + 1} ALL-TIME`,
+                    jp: `通算 #${selectedIdx + 1}`,
+                  })}
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-mono bg-rift-950/80 border border-hextech-gold/40 text-hextech-gold">
-                  Mastery Lv.{activeChamp.level}
+                  {t({
+                    vi: `Thông Thạo Lv.${activeChamp.level}`,
+                    en: `Mastery Lv.${activeChamp.level}`,
+                    jp: `マスタリー Lv.${activeChamp.level}`,
+                  })}
                 </span>
               </div>
 
@@ -125,7 +142,7 @@ export default function HallOfFameChapter({ data }) {
             <h3 className="font-display text-4xl sm:text-5xl font-black text-hextech-bright">
               {activeChamp.name}
             </h3>
-            <p className="text-sm italic text-hextech-gold/80 capitalize mt-1">{activeChamp.title}</p>
+            <p className="text-sm italic text-hextech-gold/80 mt-1">{titleDisplay}</p>
 
             <div className="mt-6 flex items-baseline gap-2">
               <span className="font-display text-3xl sm:text-4xl font-extrabold text-hextech-cyan">
@@ -168,7 +185,7 @@ export default function HallOfFameChapter({ data }) {
                       #{idx + 1} {champ.name}
                     </div>
                     <div className="text-[11px] font-mono text-hextech-gold/90">
-                      {(champ.points / 1000).toFixed(0)}k pts
+                      {(champ.points / 1000).toFixed(0)}k {t({ vi: 'điểm', en: 'pts', jp: 'Pt' })}
                     </div>
                   </div>
                 </div>

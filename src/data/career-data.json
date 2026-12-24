@@ -65,8 +65,8 @@
     "Kaisa": {
       "championId": "Kaisa",
       "skinNum": 16,
-      "skinName": "iG Kai'Sa",
-      "skinNameVi": "iG Kai'Sa",
+      "skinName": "IG Kai'Sa",
+      "skinNameVi": "IG Kai'Sa",
       "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_16.jpg"
     },
     "LeeSin": {
@@ -279,9 +279,9 @@
         "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kaisa.png",
         "splashUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_0.jpg",
         "iconicSkinSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_16.jpg",
-        "iconicSkinName": "iG Kai'Sa",
+        "iconicSkinName": "IG Kai'Sa",
         "loadingUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Kaisa_0.jpg",
-        "iconicSkinNameVi": "iG Kai'Sa"
+        "iconicSkinNameVi": "IG Kai'Sa"
       },
       {
         "championId": 64,

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Github, Globe } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import ArchiveChatbot from './ArchiveChatbot';
 
 const CHAPTERS = [
   { id: 'prologue', vi: 'Mở Đầu', en: 'Prologue', jp: 'プロローグ' },
@@ -10,6 +11,7 @@ const CHAPTERS = [
   { id: 'aram-god', vi: 'Chiến Thần ARAM', en: 'ARAM God', jp: 'ARAMの神' },
   { id: 'squad', vi: 'Đồng Đội', en: 'The Squad', jp: '戦友たち' },
   { id: 'esports', vi: 'LoL Esports', en: 'LoL Esports', jp: 'LoL Esports' },
+  { id: 'final-highlight', vi: 'Highlight Cuối', en: 'Final Highlight', jp: '最後のハイライト' },
   { id: 'receipt', vi: 'Lời Kết', en: 'Farewell', jp: 'おわりに' },
 ];
 
@@ -109,20 +111,23 @@ export default function ChapterNav() {
           );
         })}
       </nav>
-      {/* Bottom-right GitHub Portfolio Link */}
-      <a
-        href="https://shinnei.github.io/"
-        target="_blank"
-        rel="noreferrer"
-        title="Nguyen Huu Huy Thinh"
-        aria-label="Visit Nguyen Huu Huy Thinh portfolio"
-        className="fixed bottom-5 right-5 z-50 print:hidden group inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-rift-900/90 border border-hextech-gold/35 hover:border-hextech-gold text-hextech-bright backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.55)] hover:scale-105 transition-all"
-      >
-        <Github className="w-4 h-4 text-hextech-gold group-hover:text-amber-200 transition-colors" />
-        <span className="hidden sm:inline text-[11px] font-mono font-semibold tracking-wide text-slate-200 group-hover:text-hextech-gold transition-colors">
-          shinnei.github.io
-        </span>
-      </a>
+      {/* Bottom-right Floating Dock: Archive AI Chatbot + Contact Me */}
+      <div className="fixed bottom-5 right-5 z-50 print:hidden flex items-center gap-2.5">
+        <ArchiveChatbot />
+        <a
+          href="https://shinnei.github.io/"
+          target="_blank"
+          rel="noreferrer"
+          title="Contact Me — Nguyen Huu Huy Thinh"
+          aria-label="Contact Me — Nguyen Huu Huy Thinh"
+          className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-rift-900/90 border border-hextech-gold/35 hover:border-hextech-gold text-hextech-bright backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.55)] hover:scale-105 transition-all"
+        >
+          <Github className="w-4 h-4 text-hextech-gold group-hover:text-amber-200 transition-colors" />
+          <span className="text-[11px] font-mono font-semibold tracking-wide text-slate-200 group-hover:text-hextech-gold transition-colors">
+            Contact Me
+          </span>
+        </a>
+      </div>
     </>
   );
 }

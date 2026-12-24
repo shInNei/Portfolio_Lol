@@ -4,7 +4,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import AnimatedCounter from './AnimatedCounter';
 import ChapterBackdrop from './ChapterBackdrop';
 import NextChapterButton from './NextChapterButton';
-import { TIER_STYLES, formatNumber, getRankMiniCrestUrl } from '../utils/formatters';
+import { TIER_STYLES, formatNumber, formatTier, getRankMiniCrestUrl } from '../utils/formatters';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function AramGodChapter({ data }) {
@@ -50,9 +50,9 @@ export default function AramGodChapter({ data }) {
         >
           <p className="text-xs font-mono tracking-[0.3em] uppercase text-sky-300 mb-3">
             {t({
-              vi: 'CHƯƠNG III • ALL-TIME ARAM',
+              vi: 'CHƯƠNG III • ARAM TRỌN ĐỜI',
               en: 'CHAPTER III • ALL-TIME ARAM',
-              jp: '第3章 • ALL-TIME ARAM',
+              jp: '第3章 • 通算ARAM',
             })}
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-sky-100 to-sky-400">
@@ -93,7 +93,7 @@ export default function AramGodChapter({ data }) {
                     TOP {authority.percentile}%
                   </span>
                   <span className="px-3 py-1 rounded-xl bg-rift-950/75 border border-white/10 text-hextech-gold font-mono text-xs font-bold">
-                    {formatNumber(authority.value, lang)} PTS
+                    {formatNumber(authority.value, lang)} {t({ vi: 'ĐIỂM', en: 'PTS', jp: 'Pt' })}
                   </span>
                 </div>
               )}
@@ -106,7 +106,7 @@ export default function AramGodChapter({ data }) {
                   <AnimatedCounter value={aramGod.challengerCount} />
                 </div>
                 <div className="mt-1 text-[10px] font-mono uppercase tracking-wider text-amber-200/80">
-                  Challenger
+                  {formatTier('CHALLENGER', lang)}
                 </div>
               </div>
               <div className="rounded-2xl bg-rift-950/80 border border-rose-400/35 p-4 text-center flex flex-col items-center">
@@ -115,7 +115,7 @@ export default function AramGodChapter({ data }) {
                   <AnimatedCounter value={aramGod.grandmasterCount} />
                 </div>
                 <div className="mt-1 text-[10px] font-mono uppercase tracking-wider text-rose-200/80">
-                  Grandmaster
+                  {formatTier('GRANDMASTER', lang)}
                 </div>
               </div>
               <div className="rounded-2xl bg-rift-950/80 border border-purple-400/35 p-4 text-center flex flex-col items-center">
@@ -124,7 +124,7 @@ export default function AramGodChapter({ data }) {
                   <AnimatedCounter value={aramGod.masterCount} />
                 </div>
                 <div className="mt-1 text-[10px] font-mono uppercase tracking-wider text-purple-200/80">
-                  Master
+                  {formatTier('MASTER', lang)}
                 </div>
               </div>
               <div className="rounded-2xl bg-rift-950/80 border border-sky-400/35 p-4 text-center flex flex-col items-center justify-center">
@@ -157,7 +157,7 @@ export default function AramGodChapter({ data }) {
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border ${style.badge}`}>
                     <img src={getRankMiniCrestUrl(ch.level)} alt={ch.level} className="w-3 h-3" />
-                    {ch.level}
+                    {formatTier(ch.level, lang)}
                   </span>
                   {ch.percentile != null && (
                     <span className="text-[11px] font-mono text-sky-300/90">

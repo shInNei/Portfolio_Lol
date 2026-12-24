@@ -8,6 +8,7 @@ import HallOfFameChapter from './components/HallOfFameChapter';
 import AramGodChapter from './components/AramGodChapter';
 import SquadChapter from './components/SquadChapter';
 import EsportsChapter from './components/EsportsChapter';
+import FinalHighlightChapter from './components/FinalHighlightChapter';
 import UninstallReceiptChapter from './components/UninstallReceiptChapter';
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
         <AramGodChapter data={careerData} />
         <SquadChapter data={careerData} />
         <EsportsChapter />
+        <FinalHighlightChapter data={careerData} />
         <UninstallReceiptChapter data={careerData} />
       </main>
     </LanguageProvider>

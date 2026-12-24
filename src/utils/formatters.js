@@ -62,6 +62,141 @@ export const TIER_STYLES = {
   CHALLENGER: { text: 'text-amber-300', border: 'border-amber-300/50', glow: 'from-amber-300/30', badge: 'bg-amber-400/20 text-amber-200 border-amber-300/50' },
 };
 
+export const TIER_LABELS = {
+  vi: {
+    IRON: 'Sắt',
+    BRONZE: 'Đồng',
+    SILVER: 'Bạc',
+    GOLD: 'Vàng',
+    PLATINUM: 'Bạch Kim',
+    EMERALD: 'Lục Bảo',
+    DIAMOND: 'Kim Cương',
+    MASTER: 'Cao Thủ',
+    GRANDMASTER: 'Đại Cao Thủ',
+    CHALLENGER: 'Thách Đấu',
+  },
+  en: {
+    IRON: 'Iron',
+    BRONZE: 'Bronze',
+    SILVER: 'Silver',
+    GOLD: 'Gold',
+    PLATINUM: 'Platinum',
+    EMERALD: 'Emerald',
+    DIAMOND: 'Diamond',
+    MASTER: 'Master',
+    GRANDMASTER: 'Grandmaster',
+    CHALLENGER: 'Challenger',
+  },
+  jp: {
+    IRON: 'アイアン',
+    BRONZE: 'ブロンズ',
+    SILVER: 'シルバー',
+    GOLD: 'ゴールド',
+    PLATINUM: 'プラチナ',
+    EMERALD: 'エメラルド',
+    DIAMOND: 'ダイヤモンド',
+    MASTER: 'マスター',
+    GRANDMASTER: 'グランドマスター',
+    CHALLENGER: 'チャレンジャー',
+  },
+};
+
+export function formatTier(tier, lang = 'vi') {
+  if (!tier) return '';
+  const key = String(tier).toUpperCase();
+  return TIER_LABELS[lang]?.[key] || TIER_LABELS.en[key] || tier;
+}
+
+export const ROLE_LABELS = {
+  vi: {
+    TOP: 'ĐƯỜNG TRÊN',
+    JUNGLE: 'ĐI RỪNG',
+    MID: 'ĐƯỜNG GIỮA',
+    ADC: 'XẠ THỦ',
+    SUPPORT: 'HỖ TRỢ',
+  },
+  en: {
+    TOP: 'TOP',
+    JUNGLE: 'JUNGLE',
+    MID: 'MID',
+    ADC: 'ADC',
+    SUPPORT: 'SUPPORT',
+  },
+  jp: {
+    TOP: 'トップ',
+    JUNGLE: 'ジャングル',
+    MID: 'ミッド',
+    ADC: 'ボット',
+    SUPPORT: 'サポート',
+  },
+};
+
+export const CHAMPION_L10N = {
+  Ezreal: {
+    titleVi: 'Nhà Thám Hiểm',
+    titleJa: '放蕩の探検家',
+    skinJa: 'おしゃれなエズリアル',
+  },
+  Renekton: {
+    titleVi: 'Đồ Tể Sa Mạc',
+    titleJa: '砂漠の解体屋',
+    skinJa: 'ブラックフロスト レネクトン',
+  },
+  Jayce: {
+    titleVi: 'Người Bảo Hộ Mai Sau',
+    titleJa: '未来の守護者',
+    skinJa: 'バトルアカデミア ジェイス',
+  },
+  Jax: {
+    titleVi: 'Bậc Thầy Vũ Khí',
+    titleJa: '武器の達人',
+    skinJa: '龍神の杖ジャックス',
+  },
+  Jhin: {
+    titleVi: 'Nghệ Sĩ Tử Thần',
+    titleJa: '凄腕の殺し屋',
+    skinJa: 'SKT T1 ジン',
+  },
+  Aatrox: {
+    titleVi: 'Quỷ Kiếm Darkin',
+    titleJa: 'ダーキンの剣',
+    skinJa: 'メカ エイトロックス',
+  },
+  Kaisa: {
+    titleVi: 'Ái Nữ Hư Không',
+    titleJa: 'ヴォイドの娘',
+    skinJa: 'IG カイ＝サ',
+  },
+  LeeSin: {
+    titleVi: 'Thầy Tu Mù',
+    titleJa: '盲目の修行僧',
+    skinJa: '神拳リー・シン',
+  },
+  Lucian: {
+    titleVi: 'Kẻ Thanh Trừng',
+    titleJa: '光の番人',
+    skinJa: 'PROJECT: ルシアン',
+  },
+  Thresh: {
+    titleVi: 'Cai Ngục Xiềng Xích',
+    titleJa: '魂の牢獄',
+    skinJa: '荒野のヨウジンボウ スレッシュ',
+  },
+  Yasuo: {
+    titleVi: 'Kẻ Bất Dung Thứ',
+    titleJa: '許されざる者',
+    skinJa: 'ナイトブリンガー ヤスオ',
+  },
+  Viktor: {
+    titleVi: 'Sứ Giả Máy Móc',
+    titleJa: '機械の使者',
+    skinJa: 'PsyOps ビクター',
+  },
+  Lissandra: {
+    skinJa: '黒曜石の魔女リサンドラ',
+  },
+};
+
 export const CLASS_LABELS = {
   vi: {
     Mage: 'Pháp Sư',

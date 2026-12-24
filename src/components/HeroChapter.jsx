@@ -110,7 +110,9 @@ export default function HeroChapter({ data }) {
           </div>
           <div className="px-4 py-2 rounded-xl bg-rift-900/80 border border-emerald-400/25 backdrop-blur-md text-xs sm:text-sm inline-flex items-center gap-1.5">
             <Shield className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="font-bold text-emerald-400">RETIRED • GG WP</span>
+            <span className="font-bold text-emerald-400">
+              {t({ vi: 'GIẢI NGHỆ • GG WP', en: 'RETIRED • GG WP', jp: '引退 • GG WP' })}
+            </span>
           </div>
         </motion.div>
 

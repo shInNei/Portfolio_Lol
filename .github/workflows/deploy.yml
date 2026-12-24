@@ -31,6 +31,8 @@ jobs:
         run: npm ci
 
       - name: Build production site
+        env:
+          VITE_CHAT_API_URL: ${{ vars.VITE_CHAT_API_URL }}
         run: npm run build
 
       - name: Setup Pages

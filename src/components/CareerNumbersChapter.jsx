@@ -13,7 +13,7 @@ import {
 import AnimatedCounter from './AnimatedCounter';
 import ChapterBackdrop from './ChapterBackdrop';
 import NextChapterButton from './NextChapterButton';
-import { TIER_STYLES, formatNumber, getRankEmblemUrl } from '../utils/formatters';
+import { TIER_STYLES, formatNumber, formatTier, getRankEmblemUrl } from '../utils/formatters';
 import { personalNotes } from '../data/personal-notes';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -212,16 +212,16 @@ export default function CareerNumbersChapter({ data }) {
                 <Mountain className="w-4 h-4" />
                 <span>
                   {t({
-                    vi: 'MỨC RANK CAO NHẤT TỪNG ĐẠT (ALL-TIME PEAK)',
+                    vi: 'MỨC RANK CAO NHẤT TỪNG ĐẠT',
                     en: 'ALL-TIME PEAK RANK',
-                    jp: '歴代最高ランク (ALL-TIME PEAK)',
+                    jp: '歴代最高ランク',
                   })}
                 </span>
               </div>
 
               <div className="flex flex-wrap items-baseline justify-center sm:justify-start gap-3">
-                <span className={`font-display text-4xl sm:text-5xl font-black tracking-wide ${peakStyle.text}`}>
-                  {peakRank.tier} {peakRank.rank}
+                <span className={`font-display text-4xl sm:text-5xl font-black tracking-wide uppercase ${peakStyle.text}`}>
+                  {formatTier(peakRank.tier, lang)} {peakRank.rank}
                 </span>
                 {peakRank.lp !== '' && peakRank.lp != null && (
                   <span className="font-mono text-lg text-hextech-bright/90">{peakRank.lp} LP</span>
@@ -230,11 +230,11 @@ export default function CareerNumbersChapter({ data }) {
 
               <div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs font-mono text-slate-200">
                 <span className="px-3 py-1 rounded-full bg-rift-950/80 border border-white/15">
-                  {peakRank.queue}
+                  {t(peakRank.queue)}
                 </span>
                 {peakRank.season && (
                   <span className="px-3 py-1 rounded-full bg-rift-950/80 border border-hextech-gold/35 text-hextech-gold">
-                    {peakRank.season}
+                    {t(peakRank.season)}
                   </span>
                 )}
               </div>
