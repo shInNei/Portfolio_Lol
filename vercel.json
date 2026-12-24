@@ -1,0 +1,8 @@
+{
+  "regions": ["sin1"],
+  "functions": {
+    "api/thinhbot.js": {
+      "includeFiles": "src/data/career-data.json"
+    }
+  }
+}

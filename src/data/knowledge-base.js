@@ -504,11 +504,14 @@ export function askArchiveAssistant(rawQuestion, lang = 'vi') {
   return { text: UNKNOWN_RESPONSES[safeLang], grounded: false };
 }
 
-// Async wrapper: uses VITE_CHAT_API_URL (prod Cloudflare Worker) or /api/thinhbot (local Vite dev proxy),
-// with instant grounded local fallback if no LLM proxy is reachable.
-// NOTE: Archive context is embedded server-side and NEVER sent from the client!
+// Async wrapper: uses VITE_CHAT_API_URL (GitHub Pages -> Vercel API) or same-origin /api/thinhbot
+// (works automatically on both `npm run dev` and Vercel deployments!), with instant grounded local fallback.
 export async function askThinhBot(rawQuestion, lang = 'vi', history = []) {
-  const apiUrl = import.meta.env?.VITE_CHAT_API_URL || (import.meta.env?.DEV ? '/api/thinhbot' : '');
+  const isGitHubPages =
+    typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
+  const apiUrl =
+    import.meta.env?.VITE_CHAT_API_URL ||
+    (import.meta.env?.DEV || !isGitHubPages ? '/api/thinhbot' : '');
   if (apiUrl) {
     try {
       const resp = await fetch(apiUrl, {
