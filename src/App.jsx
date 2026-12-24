@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import careerData from './data/career-data.json';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { AudioProvider } from './context/AudioContext';
+import IntroGate from './components/IntroGate';
 import ChapterNav from './components/ChapterNav';
 import HeroChapter from './components/HeroChapter';
 import CareerNumbersChapter from './components/CareerNumbersChapter';
@@ -13,9 +14,12 @@ import FinalHighlightChapter from './components/FinalHighlightChapter';
 import UninstallReceiptChapter from './components/UninstallReceiptChapter';
 
 export default function App() {
+  const [entered, setEntered] = useState(false);
+
   return (
     <LanguageProvider>
       <AudioProvider>
+        <IntroGate open={!entered} data={careerData} onEnter={() => setEntered(true)} />
         <main className="relative bg-rift-950 text-hextech-bright selection:bg-hextech-gold/30">
           <ChapterNav />
           <HeroChapter data={careerData} />

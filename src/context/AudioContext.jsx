@@ -34,54 +34,15 @@ export function AudioProvider({ children }) {
     audio.muted = isMuted;
   }, [volume, isMuted]);
 
-  // Attempt autoplay at 35% on load; if browser blocks autoplay, unlock on first user interaction
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return undefined;
-
-    audio.volume = DEFAULT_VOLUME;
-    audio.muted = false;
-
-    const tryStart = () => {
-      if (manuallyStoppedRef.current || !audio.paused) return;
-      audio.volume = DEFAULT_VOLUME;
-      audio.muted = false;
-      const p = audio.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => {
-          setIsPlaying(true);
-          cleanupUnlock();
-        }).catch(() => {
-          // Still waiting for a trusted user gesture
-        });
-      }
-    };
-
-    const onFirstGesture = () => {
-      tryStart();
-    };
-
-    const cleanupUnlock = () => {
-      window.removeEventListener('pointerdown', onFirstGesture);
-      window.removeEventListener('keydown', onFirstGesture);
-      window.removeEventListener('touchstart', onFirstGesture);
-    };
-
-    window.addEventListener('pointerdown', onFirstGesture, { passive: true });
-    window.addEventListener('keydown', onFirstGesture, { passive: true });
-    window.addEventListener('touchstart', onFirstGesture, { passive: true });
-
-    tryStart();
-
-    return cleanupUnlock;
-  }, []);
-
   const play = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
     manuallyStoppedRef.current = false;
-    audio.volume = isMuted ? 0 : volume;
-    audio.muted = isMuted;
+    setIsMuted(false);
+    const targetVol = volume > 0 ? volume : DEFAULT_VOLUME;
+    if (volume === 0) setVolumeState(DEFAULT_VOLUME);
+    audio.volume = targetVol;
+    audio.muted = false;
     const p = audio.play();
     if (p && typeof p.then === 'function') {
       setIsPlaying(true);
@@ -89,7 +50,7 @@ export function AudioProvider({ children }) {
     } else {
       setIsPlaying(true);
     }
-  }, [isMuted, volume]);
+  }, [volume]);
 
   const pause = useCallback(() => {
     const audio = audioRef.current;

@@ -86,7 +86,7 @@ export default function ChapterNav() {
   };
 
   const renderVolumeIcon = (cls = 'w-4 h-4') => {
-    if (isMuted || volume === 0) return <VolumeX className={cls} />;
+    if (!isPlaying || isMuted || volume === 0) return <VolumeX className={cls} />;
     if (volume < 0.5) return <Volume1 className={cls} />;
     return <Volume2 className={cls} />;
   };
